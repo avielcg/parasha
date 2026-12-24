@@ -622,7 +622,8 @@ const synth=window.speechSynthesis,MALE=/asaf|avri|\bmale\b|גבר|he-il-x-(heb|
 const hush=()=>{sayRun++;try{synth?.cancel()}catch{}tts?.stop().catch(()=>{})};
 // Resolves true when read to the end, false when stopped or when there is no voice.
 async function say(text){const run=sayRun,parts=sayable(text).split(/(?<=[.?!:])\s+|\n+/).filter(x=>x.trim());
- if(tts&&!heVoice()){try{await tts.speak(parts.slice(0,95).map(t=>({text:t.slice(0,1900),language:'he'})));return run===sayRun}catch{if(run!==sayRun)return false}}
+ // Claude's own voice first (the one chosen in Claude's settings); a viewer who turned reading off gets no other voice.
+ if(tts){try{await tts.speak(parts.slice(0,95).map(t=>({text:t.slice(0,1900),language:'he'})));return run===sayRun}catch(e){if(run!==sayRun||e.code==='not_granted'||e.code==='stopped')return false}}
  if(!synth||!window.SpeechSynthesisUtterance)return false;
  for(const p of parts){if(run!==sayRun)return false;const ok=await new Promise(res=>{const u=new SpeechSynthesisUtterance(p);u.lang='he-IL';const v=heVoice();if(v)u.voice=v;u.rate=.95;u.pitch=v&&MALE.test(v.name+' '+v.voiceURI)?1:.65;let started=false;const no=setTimeout(()=>{if(!started)res(false)},4000);u.onstart=()=>{started=true;clearTimeout(no)};u.onend=()=>{clearTimeout(no);res(true)};u.onerror=()=>{clearTimeout(no);res(false)};synth.speak(u)});if(!ok)return false}
  return run===sayRun}
