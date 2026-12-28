@@ -480,6 +480,26 @@ dialog.d9.bd9w{width:100vw;height:100vh;max-width:none;max-height:none;text-alig
 @media(min-width:700px) and (max-width:1099px){.t9{display:grid;grid-template-columns:1fr 1fr;align-items:start}.t9 .big9{grid-column:1/-1}}
 @media(min-width:1600px){.t9{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;font-size:20px}.t9 .big9{grid-column:1/-1}}
 </style>
+<style>
+.pb10{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;background:#14213d;color:#fff;font-size:13px;padding:3px 10px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb10 i{position:absolute;inset-block-end:0;inset-inline-start:0;height:3px;background:#f2b84b}.pb10 span{color:#fff}
+.tb10{margin:0 0 12px}.tb10 summary{cursor:pointer;font-weight:700;padding:8px 0}.tb10 .r9{gap:6px}.take10{display:flex;flex-direction:column;gap:6px;margin-top:16px}.ta10{width:100%;box-sizing:border-box;min-height:60px;font:inherit;border-radius:12px;padding:8px;border:1px solid #8a8fa3;background:#fff;color:#14213d}
+.ck10{display:flex;gap:8px;align-items:center}.ck10 input{width:22px;height:22px}
+body.foc10 .les p{opacity:.3}body.foc10 .les p.lit10{opacity:1}
+.big10{font-size:1.9em;line-height:1.5;text-align:center}
+.tm10{text-align:center}.tm10.near{color:#a15c00}.tm10.last{color:#b00020}.tm10.over{color:#fff;background:#b00020;border-radius:14px}
+dialog.pul10{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh}dialog.pul10 p{font-size:2em;line-height:1.6}
+.ex10{justify-content:center;margin:14px 8px}
+.sr10{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gr10{display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:10px 0}.gr10 div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:34px}.gr10 i{width:18px;border-radius:6px;background:#8a8fa3}.gr10 .on i{background:#1f8a5b}
+.tl10{display:block!important}.tl10 details{border-inline-start:3px solid #d9a441;padding-inline-start:10px;margin:4px 0}.tl10 details.past{opacity:.65}.tl10 details.next{border-color:#b00020;font-weight:700}.tl10 summary{display:flex;gap:10px}
+.skip10{position:absolute;inset-block-start:-60px;inset-inline-start:8px;z-index:99;background:#fff;color:#14213d;padding:8px 14px;border-radius:10px}.skip10:focus{inset-block-start:8px}
+body.nt10 *{backdrop-filter:none!important;text-shadow:none!important}
+body.sn10 .les,body.sn10 #bk{font-size:1.4em;line-height:1.8}body.sn10 button{min-height:52px;font-size:1.1em}
+body.fo10 :focus-visible{outline:4px solid #e8590c!important;outline-offset:3px}
+body.cl10 .les{max-width:34rem;margin-inline:auto}
+@media print{.tb10,.pb10,.ex10,.take10{display:none!important}}
+</style>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי'],AL=['עליה א׳','עליה ב׳','עליה ג׳','עליה ד׳','עליה ה׳','עליות ו׳–ז׳'];
@@ -1652,7 +1672,7 @@ function fill9(w){const t=IL9({year:'numeric',month:'2-digit',day:'2-digit'},new
   if(il9()!==today&&!busy&&!document.querySelector('dialog[open]')&&navigator.onLine)location.reload()};
  tick();setInterval(tick,1000)}
 // data/extra.json lists the days that have a Daf page and the Shabbatot that have a film and a leaflet.
-const jget=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const jget1=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()}),jget=u=>jget1(u).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>jget1(u)));
 const extra7=async()=>{const x=await jget('data/extra.json'),j=jday(),D=[...x.daf].sort(),S=shabNow(),w=[...x.week].sort(),wk=w.find(d=>d>=S)||w[w.length-1],pick=[...new Set([D.filter(d=>d<=j).pop(),D.find(d=>d>j)].filter(Boolean))];const[wf,pw,...ds]=await Promise.all([jget('data/week/'+wk+'.json'),jget('data/plus/'+wk+'.json').catch(()=>null),...pick.map(d=>jget('data/daf/'+d+'.json').catch(()=>null))]);FILM=wf.film;LEAF=wf.leaf;PWK=pw;pick.forEach((d,i)=>{if(ds[i])DAFS[d]=ds[i]});if(LEAF.tease)TEASE7=LEAF.tease};let TEASE7=null;
 const HERE7=()=>window.claude?APP:location.href.split(/[?#]/)[0];
 const bookUp=()=>need('ley').then(x=>{LEY=x;return Promise.all([fetch('data/book.json').then(r=>r.json()),fetch('data/tease.json').then(r=>r.json()).catch(()=>({})),extra7(),need('segulot').then(x=>SG=x),need('art').then(x=>{ART=x;nav7();dress()}),need('tz').then(x=>TZ=x.items).catch(()=>{})]).then(([x,t])=>{BOOK=x;TEASE=t;if(TEASE7&&!TEASE[LEAF.date])TEASE[LEAF.date]=TEASE7;const h0=location.hash.slice(1).split('-'),h=h0[0];if(h==='legal')lgAt=LGK.includes(h0[1])?h0[1]:'';goTab(TB.some(t=>t[0]===h)?h:'cover',true)})}).catch(()=>{document.body.dataset.tab='lesson';nav7()});
@@ -2020,4 +2040,112 @@ const read9=()=>{const w=E('div','ac8 r9'),n=btn8('',()=>{s9('nq9',g9('nq9',0)?0
  w.append(n,btn8('בלשון פשוטה',plain9),btn8('סיכום בסמלים',pics9s),btn8('זכוכית לפסוק',()=>zoom9(lessonNow9()?.lesson.verse?.quote||'')),btn8('בלי אינטרנט',offline9));return w};
 const access09=access;access=function(){access09();const o=clk9(),mk=(t,k)=>{const b=btn8('',()=>{const c=clk9();c[k]=c[k]?0:1;s9('ck9s',c);skin9();f()}),f=()=>{const c=clk9();b.textContent=t+': '+(c[k]?'כן':'לא');b.setAttribute('aria-pressed',!!c[k])};f();return b},r=E('div','ac8 r9');r.append(mk('שעון בספרות בלבד','dig'),mk('להסתיר את השעון','hide'));$('dl').append(E('h3','','שעון'),r,E('h3','','קריאה'),read9())};
 if(g9('nq9',0))nikud9();
+// ---- Batch B of 28.12.2026 (trial): the must-haves from the list of 1000. Everything stays on this device.
+{const G=(k,d)=>LSget(k,d),S=LSset,day=()=>il9(),nameOf=k=>{try{return NM7(k)}catch{return k}};
+const txt=e=>e?e.textContent.trim():'';
+const art=()=>document.querySelector('#view .les');
+const heads=()=>[...(art()?.querySelectorAll('h2,h3')||[])].filter(h=>h.offsetParent);
+const jump=h=>{for(let p=h.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+const words=t=>t.split(/\s+/).filter(Boolean).length;
+const curDoc=()=>[...docs,...mine].find(d=>d.id===pickId&&d.lesson)||lessonNow9();
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='הועתק ✓'}catch{dlg9('להעתקה',Object.assign(E('textarea','ta10'),{value:t}))}};
+
+// 471-472: gentle automatic scrolling, any touch stops it
+let au=0,auB=null;const stop=()=>{if(!au)return;clearInterval(au);au=0;if(auB){auB.textContent='גלילה אוטומטית';auB.setAttribute('aria-pressed','false')}};
+['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,stop,{passive:true}));addEventListener('pointerdown',e=>{if(e.target!==auB)stop()},true);
+const auto=b=>{if(au)return stop();auB=b;b.textContent='לעצור את הגלילה';b.setAttribute('aria-pressed','true');au=setInterval(()=>{scrollBy({top:1,behavior:'instant'});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)stop()},Math.round(1000/G('as10',30)))};
+
+// 512-513, 516: short versions
+function short(min){const d=curDoc();if(!d)return;const L=d.lesson,n=[E('p','ask',L.title),E('p','',first9(L.hook))];
+ if(min===1)n.push(E('p','',first9(L.together)),...(L.tools?.[0]?[E('p','ask',L.tools[0].name+': '+first9(L.tools[0].how))]:[]));
+ else{n.push(E('p','',L.verse?.explain||''));(L.sections||[]).slice(0,2).forEach(s=>n.push(E('p','',first9(s.view)+' '+first9(s.life))));n.push(E('p','',L.together||''),E('p','q',L.question||''))}
+ dlg9(min===1?'דקה אחת':'שלוש דקות',...n,btn8('העתקה',b=>copy(n.map(txt).join('\n\n'),b)))}
+function sentence(){const d=curDoc();if(d)dlg9('משפט אחד לזכור',E('p','big10',first9(d.lesson.together||d.lesson.closing||d.lesson.hook)))}
+
+const find=re=>heads().find(h=>re.test(txt(h)))||[...(art()?.querySelectorAll('h3,h4')||[])].find(h=>re.test(txt(h)));
+
+// 691-692, 696: for the one who teaches
+function magid(){let left=0,iv=0;const c=E('div','bd9t tm10','00:00'),st=E('p','ref'),r=E('div','r9'),show=s=>{c.textContent=String(Math.floor(Math.abs(s)/60)).padStart(2,'0')+':'+String(Math.abs(s)%60).padStart(2,'0')};
+ const run=m=>{clearInterval(iv);const end=Date.now()+m*6e4;const f=()=>{left=Math.round((end-Date.now())/1000);show(left);c.className='bd9t tm10'+(left<=0?' over':left<=60?' last':left<=180?' near':'');st.textContent=left<=0?'הזמן נגמר':left<=60?'דקה אחרונה, לסיים':left<=180?'שלוש דקות, לעבור לסיכום':'נשארו '+Math.ceil(left/60)+' דקות'};f();iv=setInterval(f,500);wake4(true)};
+ [5,10,20,30].forEach(m=>r.append(btn8(m+' דק׳',()=>run(m),'mini')));
+ const d=curDoc(),big=btn8('כתב ענק לדוכן',()=>{const L=d.lesson;const w=dlg9(L.title,...lsn9(d).slice(1).map(t=>E('p','',t)));w.classList.add('pul10')});
+ const w=dlg9('למגיד השיעור',c,st,r,...(d?[big]:[]));w.addEventListener('close',()=>clearInterval(iv))}
+
+// 492, 493, 498: what I take with me
+function mineBox(d){const K='tk10',all=G(K,{}),o=all[d.id]||{},box=E('section','cs take10');box.append(E('h3','','מה אני לוקח איתי'));
+ const fld=(k,label)=>{const i=E('textarea','ta10');i.value=o[k]||'';i.setAttribute('aria-label',label);i.maxLength=600;i.oninput=()=>{const a=G(K,{});a[d.id]={...a[d.id],[k]:i.value,title:d.lesson.title};S(K,a)};box.append(E('b','',label),i)};
+ if(d.lesson.question)fld('ans','התשובה שלי לשאלה לשולחן');fld('got','מה לקחתי, במשפט אחד');
+ const tool=d.lesson.tools?.[0];if(tool){const l=E('label','ck10'),c=E('input');c.type='checkbox';c.checked=!!o.done;c.onchange=()=>{const a=G(K,{});a[d.id]={...a[d.id],done:c.checked,title:d.lesson.title};S(K,a)};l.append(c,E('span','','עשיתי את המעשה של היום: '+tool.name));box.append(l)}
+ box.append(E('small','','נשמר רק במכשיר הזה.'));return box}
+
+// 309-311, 467-470, 485: the bar of the lesson
+const bar=E('div','pb10'),line=E('i'),lab=E('span');bar.append(line,lab);bar.hidden=true;bar.setAttribute('aria-hidden','true');document.body.append(bar);
+function prog(){const a=art();if(tab!=='lesson'||!a){bar.hidden=true;return}const top=a.getBoundingClientRect().top+scrollY,h=a.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-top)/(h||1)));
+ bar.style.top=Math.max(0,document.querySelector('header')?.getBoundingClientRect().bottom||0)+'px';bar.hidden=scrollY<top+80;line.style.width=p*100+'%';const H=heads().filter(x=>x.getBoundingClientRect().top<140).pop(),left=Math.ceil(words(a.innerText)*(1-p)/130);lab.textContent=(H?txt(H)+' · ':'')+(left?'נשארו כ־'+left+' דקות':'סוף השיעור')}
+addEventListener('scroll',prog,{passive:true});
+function tools(){const a=art();if(!a||a.querySelector('.tb10'))return;const d=curDoc();if(!d)return;const w=E('div','r9'),box=E('details','tb10'),m=(t,f)=>{const b=btn8(t,f,'mini');w.append(b);return b};
+ const mark=(G('bm10',{}))[d.id];
+ if(mark)m('🔖 לסימנייה שלי',()=>scrollTo(0,mark));
+ const hl=find(/הלכ/);if(hl)m('להלכות',()=>jump(hl));m('לחידון',()=>goTab('quiz'));
+ m('דקה',()=>short(1));m('3 דקות',()=>short(3));m('משפט אחד',sentence);
+ m('🔖 לשים סימנייה כאן',b=>{const x=G('bm10',{});const mid=[...a.querySelectorAll('h3,h4,p')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.4&&e.offsetParent);x[d.id]=Math.round(mid&&scrollY>200?mid.getBoundingClientRect().top+scrollY-90:scrollY);S('bm10',x);b.textContent='סימנייה נשמרה ✓'});
+ const fc=m('מצב ריכוז',b=>{const on=document.body.classList.toggle('foc10');b.setAttribute('aria-pressed',on);focusScan()});fc.setAttribute('aria-pressed',document.body.classList.contains('foc10'));
+ const ab=m('גלילה אוטומטית',auto);ab.setAttribute('aria-pressed','false');
+ m('העתקת השיעור',b=>copy(lsn9(d).join('\n\n'),b));m('למגיד השיעור',magid);
+ box.append(E('summary','','כלי לימוד: גרסאות קצרות, סימנייה, ריכוז ועוד'),w);a.prepend(box);a.append(mineBox(d))}
+function focusScan(){if(!document.body.classList.contains('foc10'))return;const P=[...(art()?.querySelectorAll('p')||[])],mid=innerHeight*.42;let best,bd=1e9;P.forEach(p=>{p.classList.remove('lit10');const r=p.getBoundingClientRect(),x=Math.abs((r.top+r.bottom)/2-mid);if(r.height&&x<bd){bd=x;best=p}});best?.classList.add('lit10')}
+addEventListener('scroll',focusScan,{passive:true});
+// 353: a clear retry when something did not load
+function retry(){document.querySelectorAll('#view p,#bk p').forEach(p=>{if(!p.dataset.rt&&/לא (נטענו|נטען|נטענה)/.test(p.textContent)){p.dataset.rt=1;p.after(btn8('לנסות שוב',()=>location.reload(),'go'))}})}
+new MutationObserver(()=>{tools();retry();prog()}).observe($('view'),{childList:true,subtree:true});
+new MutationObserver(retry).observe($('bk'),{childList:true,subtree:true});
+
+// 312, 323, 324, 330, 428: getting around
+const live=E('div','sr10');live.setAttribute('aria-live','polite');document.body.append(live);
+const g0=goTab;goTab=function(k,first){stop();document.body.classList.remove('foc10');g0(k,first);if(k!=='cover'){const h=[k,...G('hs10',[]).filter(x=>x!==k)].slice(0,6);S('hs10',h);const v=G('vs10',[]);if(!v.includes(k))S('vs10',[...v,k])}live.textContent='עברת לעמוד '+nameOf(k);setTimeout(()=>{extras(k);prog();tools()},60)};
+const keys=()=>GR7.flatMap(g=>g[1]);
+function extras(k){$('ex10')?.remove();if(k==='cover')return;const w=E('div','r9 ex10');w.id='ex10';const pin=G('pn10',[]),on=pin.includes(k);
+ if(keys().includes(k)){const g=GR7.find(g=>g[1].includes(k)),nx=g[1][(g[1].indexOf(k)+1)%g[1].length];w.append(btn8('הלאה: '+nameOf(nx)+' ←',()=>goTab(nx),'go'),btn8(on?'★ נעוץ בראש התפריט':'☆ לנעוץ בראש התפריט',()=>{const p=G('pn10',[]);S('pn10',p.includes(k)?p.filter(x=>x!==k):[k,...p].slice(0,3));extras(k)},'mini'))}
+ zf.before(w)}
+const a0=all7;all7=function(f){a0(f);const l=$('dl').querySelector('.al7');if(!l)return;const row=(t,L)=>{if(!L.length)return[];const r=E('div','r9');L.forEach(k=>r.append(btn8(nameOf(k),()=>{D1.close();goTab(k)},'mini')));return[E('b','',t),r]};
+ const q=E('div','r9 help10');q.append(btn8('עמוד שעוד לא ביקרתי בו',()=>{const v=G('vs10',[]),L=keys().filter(k=>!v.includes(k)),P=L.length?L:keys();D1.close();goTab(P[Math.floor(Math.random()*P.length)])},'mini'),btn8('כמה למדתי',stats,'mini'),btn8('המכשיר שלי',device,'mini'),btn8('שאלות ותשובות',faq,'mini'),btn8('היכרות קצרה',intro,'mini'));
+ l.prepend(...row('הנעוצים שלי',G('pn10',[])),...row('פתחתי לאחרונה',G('hs10',[]).slice(0,4)),q)};
+
+// 326, 328: first steps and questions
+function intro(){const P=[['ברוכים הבאים','בכל יום מחכים כאן שיעור קצר על הפרשה ודף יומי.'],['איך מסתובבים','למטה: בית, השיעור, דף יומי ותפילון. כל השאר נמצא ב״הכול״.'],['להתאים לעצמך','בכפתור הנגישות: גודל אות, רקע, ניקוד ועוד. הכול נשמר רק בטלפון שלך.']];let i=0;const t=E('h3'),p=E('p'),nx=btn8('',()=>{if(++i>=P.length){w.close();return}f()},'go'),f=()=>{t.textContent=P[i][0];p.textContent=P[i][1];nx.textContent=i===P.length-1?'מתחילים':'הבא ('+(i+1)+' מתוך '+P.length+')'};const w=dlg9('היכרות קצרה',t,p,nx);f();w.addEventListener('close',()=>S('in10',1))}
+function faq(){D1.close();const Q=[['מתי מתחלף השיעור?','בחצות הלילה, לפי שעון ישראל.'],['איפה נשמרים הסימונים וההערות שלי?','רק במכשיר הזה. כדאי לשמור גיבוי מ״האזור שלי״.'],['איך מגדילים את האות?','בכפתור הנגישות בראש המסך.'],['אפשר בלי אינטרנט?','באתר הציבורי כן: מורידים מראש דרך הנגישות, ״בלי אינטרנט״.'],['מצאתי טעות, מה עושים?','מעתיקים את הקטע ושולחים למי שנתן לכם את הקישור. בהלכה שואלים רב.'],['הזמנים מדויקים?','הם חישוב. לדבר שתלוי בדקה, בודקים בלוח מוסמך.']];dlg9('שאלות ותשובות',...Q.map(([q,a])=>{const d=E('details','nb');d.append(E('summary','',q),E('p','',a));return d}))}
+// 381-382, 393, 399, 401-402: the phone
+function device(){D1.close();const st=E('p','ref'),use=E('p','','בודק כמה מקום תפוס…');st.setAttribute('role','status');
+ const notes=()=>{const a=Object.entries(G('tk10',{})).sort();return a.map(([d,o])=>[d+' · '+(o.title||''),o.ans&&'תשובה: '+o.ans,o.got&&'לקחתי: '+o.got,o.done&&'המעשה נעשה ✓'].filter(Boolean).join('\n')).join('\n\n')};
+ const ex=btn8('להוציא את מה שכתבתי',b=>{const t=notes();if(!t){st.textContent='עוד לא כתבת דבר בסוף שיעור.';return}copy(t,b)});
+ let sure=0;const del=btn8('למחוק קבצים שהורדו',async b=>{if(!window.caches){st.textContent='כאן אין קבצים שהורדו.';return}if(!sure++){b.textContent='בטוח? לחיצה נוספת מוחקת את ההורדות';return}for(const k of await caches.keys())await caches.delete(k);b.textContent='ההורדות נמחקו';st.textContent='ההערות והסימונים לא נמחקו.'});
+ const how=(t,x)=>{const d=E('details','nb');d.append(E('summary','',t),E('p','',x));return d};
+ dlg9('המכשיר שלי',use,ex,del,st,how('להוסיף למסך הבית באייפון','פותחים את האתר ב־Safari, לוחצים על כפתור השיתוף, ואז ״הוסף למסך הבית״.'),how('להוסיף למסך הבית באנדרואיד','פותחים את האתר ב־Chrome, לוחצים על שלוש הנקודות, ואז ״הוספה למסך הבית״.'));
+ Promise.resolve(navigator.storage?.estimate?.()).then(e=>use.textContent=e?'האפליקציה תופסת בטלפון כ־'+(e.usage/1048576).toFixed(1)+' MB.':'הדפדפן לא מדווח כמה מקום תפוס.').catch(()=>use.textContent='הדפדפן לא מדווח כמה מקום תפוס.')}
+
+// 1012, 1017: minutes of learning, counted only while the page is in front
+const LEARN=['lesson','daf','shiur','study','tools','siddur','day','tikun','read'];
+setInterval(()=>{if(document.hidden||!LEARN.includes(tab))return;const a=G('mn10',{});a[day()]=(a[day()]||0)+.25;Object.keys(a).sort().slice(0,-40).forEach(k=>delete a[k]);S('mn10',a)},15000);
+function stats(){D1.close();const a=G('mn10',{}),goal=G('gl10',10),today_=Math.floor(a[day()]||0),c=E('div','gr10'),L=[...Array(7)].map((_,i)=>addD(day(),i-6)),max=Math.max(goal,...L.map(d=>a[d]||0));
+ L.forEach(d=>{const col=E('div'),bar=E('i');bar.style.height=Math.round((a[d]||0)/max*90)+2+'px';if((a[d]||0)>=goal)col.className='on';col.append(E('b','',Math.floor(a[d]||0)),bar,E('small','',+d.slice(8)+'.'+ +d.slice(5,7)));c.append(col)});
+ const r=E('div','r9');[5,10,20,30].forEach(n=>{const b=btn8(n+' דק׳',()=>{S('gl10',n);w.close();stats()},'mini');b.setAttribute('aria-pressed',n===goal);r.append(b)});
+ const w=dlg9('כמה למדתי',E('p','ask',today_>=goal?'עמדת היום ביעד: '+today_+' דקות ✓':'היום: '+today_+' מתוך '+goal+' דקות'),c,E('b','','היעד היומי שלי'),r)}
+
+// 896-899: the day in times
+const WHY=[['עלות','תחילת אור הבוקר, ממנה מתחיל היום לעניין צומות.'],['משיכיר','אפשר להתעטף בציצית ולהניח תפילין.'],['נץ','השמש עולה. הזמן המובחר לתפילת שמונה עשרה.'],['שמע','עד כאן קוראים קריאת שמע של שחרית.'],['תפילה','עד כאן מתפללים שחרית לכתחילה.'],['חצות','אמצע היום.'],['מנחה גדולה','מכאן אפשר להתפלל מנחה.'],['מנחה קטנה','זמן מנחה הרגיל.'],['פלג','מכאן אפשר, לנוהגים כך, לקבל שבת ולהתפלל ערבית.'],['שקיעה','סוף היום.'],['צאת','יוצאים הכוכבים, מתחיל הלילה.']];
+function times10(){const d=iso(new Date()),Z=zday8(d),now=Date.now(),next=Z.findIndex(x=>+x[1]>now),box=E('section','cs tl10');box.append(E('h3','','ציר היום'));
+ Z.forEach((x,i)=>{const r=E('details',+x[1]<=now?'past':i===next?'next':''),s=E('summary');s.append(E('b','',zF(x[1])),E('span','',x[0]+(i===next?' · הזמן הבא':'')));const why=WHY.find(w=>x[0].includes(w[0]));r.append(s,E('p','',why?why[1]:'אחד מזמני היום.'));box.append(r)});
+ const tm=E('details');tm.append(E('summary','','זמני מחר'),...zday8(addD(d,1)).map(x=>E('p','',zF(x[1])+' · '+x[0])));box.append(tm,E('small','','לחיצה על זמן מסבירה אותו. הזמנים מחושבים ואינם תחליף ללוח מוסמך.'));return box}
+add8('times',()=>[times10()]);
+
+// 416-418, 421, 423, 451: reading comfort
+const LOOK=[['nt10','בלי שקיפויות'],['sn10','מצב מבוגרים: אותיות ענקיות'],['fo10','מסגרת מיקוד בולטת'],['cl10','טור קריאה צר ונוח']];
+const look=()=>LOOK.forEach(([k])=>document.body.classList.toggle(k,!!G(k,0)));look();
+const ac0=access;access=function(){ac0();const r=E('div','ac8 r9');LOOK.forEach(([k,t])=>{const b=btn8('',()=>{S(k,G(k,0)?0:1);look();r.querySelectorAll('button').forEach(x=>x.f())});b.f=()=>{const n=LOOK.find(l=>l[1]===b.dataset.t)[0];b.textContent=b.dataset.t+': '+(G(n,0)?'כן':'לא');b.setAttribute('aria-pressed',!!G(n,0))};b.dataset.t=t;b.f();r.append(b)});$('dl').append(E('h3','','נוחות קריאה'),r)};
+// 424: skip to the content
+const sk=E('a','skip10','דלג לתוכן');sk.href='#bk';sk.onclick=e=>{e.preventDefault();const m=document.querySelector('main');m.tabIndex=-1;m.focus();m.scrollIntoView()};document.body.prepend(sk);
+// 393: once a month, a gentle reminder to back up
+setTimeout(()=>{const t=day(),last=G('br10',null);if(!last){S('br10',t);return}if(addD(last,30)<=t&&!document.querySelector('dialog[open]')){S('br10',t);const w=dlg9('תזכורת חודשית',E('p','','כדאי לשמור גיבוי של ההערות והסימונים שלך.'),btn8('לגיבוי',()=>{w.close();goTab('mine')},'go'))}},6000);
+if(!G('in10',0))setTimeout(()=>{if(!document.querySelector('dialog[open]'))intro()},2500);
+setTimeout(()=>{tools();extras(tab)},800)}
 }</script></body></html>
