@@ -546,6 +546,13 @@ body.ws12 :is(main,#bk,#dl) :is(p,li,td){word-spacing:.22em}
 .lab button b svg{display:block;width:64px;height:64px}}
 @media(prefers-reduced-motion:no-preference){.lab button:hover{transform:translateY(-3px)}}
 </style>
+<style>
+/* Batch F: easy for everyone */
+.pf13{margin:8px 0 18px}.pf13 h3{margin:0 0 6px}.pg13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pg13 button{display:grid;gap:3px;text-align:start;padding:13px 14px;border-radius:18px;min-height:78px;align-content:center;background:light-dark(#fff,#221c26);color:var(--ink);border:2px solid #d9a441}.pg13 b{font:900 19px/1.2 "Frank Ruhl Libre",serif;color:var(--link)}.pg13 small{font:400 15px/1.35 Assistant,Arial,sans-serif}
+.tl10 details.past{opacity:1!important}.tl10 details.past>summary{color:var(--soft)}
+#view a.ref,#view .ref a,.src2 a,a.src2,.lgl a{display:inline-flex;align-items:center;min-height:32px}.mini{min-height:44px!important}input[type=checkbox]{min-width:26px;min-height:26px}.wrd8 button{min-height:36px}
+#tb,#tb *,#bb7,#bb7 *{word-spacing:normal!important;letter-spacing:normal!important}@media(max-width:430px){:root[data-a~=font] #lg7 b{font-size:16px!important}}
+</style>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי'],AL=['עליה א׳','עליה ב׳','עליה ג׳','עליה ד׳','עליה ה׳','עליות ו׳–ז׳'];
@@ -1126,7 +1133,7 @@ booklet=async function(){await fonts();const W=1240,H=1754,SF='"Frank Ruhl Libre
   const by=y+20,bh=H-by-70;x.fillStyle='#fff8e2';rr(x,90,by,W-180,bh,28);x.fill();frame(x,90,by,W-180,bh,28,Au,8);x.fillStyle='#7a1730';x.font='900 44px '+SF;x.fillText('העלון מוקדש',W/2,by+62);let Y=by+112;x.fillStyle='#33230f';x.font='500 32px '+SF;(deds.length?deds.slice(0,6).map(d=>d.k+' '+d.n):['____________________________','____________________________']).forEach(t=>{x.fillText(t,W/2,Y);Y+=46});x.font='400 23px '+AF;x.fillStyle='#5a4a3a';['העלון מכיל פסוקים ודברי תורה, ויש להניח אותו בגניזה.','להלכה למעשה שואלים רב. את הזמנים בודקים בלוח הקהילה.','לשון הגמרא: מהדורת ויליאם דוידסון, ספריא, CC BY-NC. נוסח המקרא: Open Scriptures, CC BY.'].forEach((t,i)=>x.fillText(t,W/2,H-150+i*32));out.push(C)}
  cover();booklet.k=out.map(c=>c.k&&+c.k.toFixed(2));return out};
 
-const zf=E('footer');zf.id='zf';
+const zf=E('section');zf.id='zf';
 function foot(){const n=TB.findIndex(t=>t[0]===tab),S=songs(),z=S[n%S.length],g=GR7.find(g=>g[1].includes(tab)),w=E('div','ft7');if(g){w.append(E('h2','','עוד ב'+g[2]),grid7(g[1].filter(k=>k!==tab)))}const h=E('button','go','לדף הבית');h.onclick=()=>goTab('cover');zf.replaceChildren(...(g?[w,h]:tab==='cover'?[]:[h]),E('p','q',z[2]),E('p','',z[0]+' · '+z[1]))}
 
 // ---- A picture for every subject. Headings are matched by their words, so the pages themselves stay as they are.
@@ -1702,7 +1709,7 @@ function goTab(k,first){if(k==='more')labs7();clearTimeout(covT);film6stop();hus
 document.querySelector('body>footer').before(zf);document.querySelector('main').prepend($('doors'),document.querySelector('header .bar'),$('days'));$('mn7').onclick=()=>all7();$('fn7').onclick=()=>all7(true);$('lg7').onclick=()=>goTab('cover');
 // The clock in the top bar stays on every page. Both it and the date card on the gate use Israel time.
 const IL9=(o,d=new Date(),l='he-IL')=>new Intl.DateTimeFormat(l,{timeZone:'Asia/Jerusalem',...o}).format(d);
-const date9=()=>{const w=E('section');w.id='dt9';w.setAttribute('aria-label','התאריך היום');fill9(w);return w};
+const date9=()=>{const w=E('div');w.id='dt9';w.setAttribute('aria-label','התאריך היום');fill9(w);return w};
 const hy9=y=>{let n=y%1000,s='';for(const[v,c]of[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק']])while(n>=v){s+=c;n-=v}for(const[v,c]of[[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(n>=v){s+=c;n-=v}s=s.replace('יה','טו').replace('יו','טז');return s.slice(0,-1)+'״'+s.slice(-1)};
 function fill9(w){const t=IL9({year:'numeric',month:'2-digit',day:'2-digit'},new Date(),'en-CA'),j=jday(),night=j>t,H=new Date(j+'T12:00'),y=+Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebrew',{year:'numeric'}).formatToParts(H).map(x=>[x.type,x.value])).year,[dd,...mm]=heb(H).split(' '),k=t+j;if(w.dataset.k===k)return;w.dataset.k=k;
  const lf=E('div','lf'),tx=E('div','tx9');lf.setAttribute('aria-hidden','true');lf.append(E('small','',mm.join(' ').replace(/^ב/,'')),E('b','',dd));
@@ -2159,7 +2166,7 @@ const a0=all7;all7=function(f){a0(f);const l=$('dl').querySelector('.al7');if(!l
 
 // 326, 328: first steps and questions
 // Shown once after an update. On every approved change to the live app: change v and rewrite list.
-const UPD={v:'2026-12-28b',list:['משחקים יומיים: מילה, גימטרייה ופאזל מציור הפרשה','ילדים: צובעים את הפרשה על המסך','היום שלי: הירח הלילה וזמן ברכת הלבנה','דף יומי: מצב חברותא, כרטיסיות והערות','למגיד השיעור: דף מקורות לקהל וסיכום לשליחה','עשר סגולות נדירות חדשות']};
+const UPD={v:'2026-12-28c',list:['נגישות: בוחרים פעם אחת מה הכי נוח, והכול מסתדר','משחקים יומיים: מילה, גימטרייה ופאזל מציור הפרשה','ילדים: צובעים את הפרשה על המסך','היום שלי: הירח הלילה וזמן ברכת הלבנה','דף יומי: מצב חברותא, כרטיסיות והערות','למגיד השיעור: דף מקורות לקהל וסיכום לשליחה','עשר סגולות נדירות חדשות']};
 function whatsNew(){if(D1.open)D1.close();const u=E('ul','ls8');UPD.list.forEach(x=>u.append(E('li','',x)));const w=dlg9('מה חדש באתר',u,btn8('הבנתי',()=>w.close(),'go'))}
 function intro(){const P=[['ברוכים הבאים','בכל יום מחכים כאן שיעור קצר על הפרשה ודף יומי.'],['איך מסתובבים','למטה: בית, השיעור, דף יומי ותפילון. כל השאר נמצא ב״הכול״.'],['להתאים לעצמך','בכפתור הנגישות: גודל אות, רקע, ניקוד ועוד. הכול נשמר רק בטלפון שלך.']];let i=0;const t=E('h3'),p=E('p'),nx=btn8('',()=>{if(++i>=P.length){w.close();return}f()},'go'),f=()=>{t.textContent=P[i][0];p.textContent=P[i][1];nx.textContent=i===P.length-1?'מתחילים':'הבא ('+(i+1)+' מתוך '+P.length+')'};const w=dlg9('היכרות קצרה',t,p,nx);f();w.addEventListener('close',()=>S('in10',1))}
 function faq(){D1.close();const Q=[['מתי מתחלף השיעור?','בחצות הלילה, לפי שעון ישראל.'],['איפה נשמרים הסימונים וההערות שלי?','רק במכשיר הזה. כדאי לשמור גיבוי מ״האזור שלי״.'],['איך מגדילים את האות?','בכפתור הנגישות בראש המסך.'],['אפשר בלי אינטרנט?','באתר הציבורי כן: מורידים מראש דרך הנגישות, ״בלי אינטרנט״.'],['מצאתי טעות, מה עושים?','מעתיקים את הקטע ושולחים למי שנתן לכם את הקישור. בהלכה שואלים רב.'],['הזמנים מדויקים?','הם חישוב. לדבר שתלוי בדקה, בודקים בלוח מוסמך.']];dlg9('שאלות ותשובות',...Q.map(([q,a])=>{const d=E('details','nb');d.append(E('summary','',q),E('p','',a));return d}))}
@@ -2344,5 +2351,19 @@ const ac12=access;access=function(){ac12();const r=[...$('dl').querySelectorAll(
 // 1252: a drawing for each tool, in place of a number
 const IC=['<path d="M14 18q18-8 18 2 0-10 18-2v30q-18-8-18 2 0-10-18-2z" fill="#fff6df"/><path d="M19 27h9M19 34h9M36 27h9M36 34h9" stroke="#c98a2b" stroke-width="3" stroke-linecap="round"/>','<g fill="#fff6df"><circle cx="21" cy="24" r="8"/><circle cx="43" cy="24" r="8"/><path d="M9 50q0-15 12-15t11 13q0-13 11-13t12 15z"/></g><path d="M32 14v36" stroke="#ffd56a" stroke-width="3" stroke-dasharray="4 5"/>','<rect x="13" y="15" width="38" height="36" rx="7" fill="#fff6df"/><path d="M13 25h38" stroke="#ffd56a" stroke-width="6"/><path d="M22 38l7 7 13-14" fill="none" stroke="#1f6b3a" stroke-width="5" stroke-linecap="round"/>','<path d="M12 50q8-22 20-14t20-22" fill="none" stroke="#fff6df" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M52 8v16l-9-7z" fill="#ffd56a"/><circle cx="12" cy="50" r="5" fill="#ffd56a"/>','<g fill="#fff6df"><circle cx="32" cy="20" r="8"/><circle cx="15" cy="27" r="6"/><circle cx="49" cy="27" r="6"/><path d="M18 52q0-20 14-20t14 20zM5 48q0-12 10-12l2 12zM59 48q0-12-10-12l-2 12z"/></g>','<circle cx="32" cy="34" r="19" fill="#fff6df"/><path d="M32 23v11l8 6" fill="none" stroke="#7a1730" stroke-width="4" stroke-linecap="round"/><path d="M26 9h12" stroke="#ffd56a" stroke-width="6" stroke-linecap="round"/>'],GRD=['#1f7a78,#123f63','#8a2a4a,#4a1238','#2f7d54,#174a34','#b0672a,#6a3413','#5a49a8,#2c2466','#2f6fb5,#1a3a72'];
 new MutationObserver(()=>document.querySelectorAll('#lb button>b').forEach(b=>{if(b.firstElementChild)return;const i=LB.findIndex(l=>l[0]===b.nextElementSibling?.textContent);if(i<0)return;const[a,z]=GRD[i%6].split(',');b.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg12'+i+'" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+z+'"/></linearGradient></defs><rect width="64" height="64" rx="19" fill="url(#lg12'+i+')"/>'+IC[i%6]+'</svg>'})).observe($('lb'),{childList:true});
+// ---- Batch F (28.12.2026): easy for everyone. One choice sets everything, and the page is built right for screen readers and keyboards
+const PRF=[['ראייה חלשה','אותיות גדולות וניגודיות חזקה',{fz:27,ac:['contrast','big']}],['קל לקרוא','רווחים, גופן פשוט ורקע רגוע',{fz:22,ac:['font','space'],on:['cr12','ws12']}],['פשוט מאוד','ארבעה כפתורים גדולים בדף הבית',{fz:24,ac:['big'],on:['sm8']}],['בלי תנועה','הכול עומד במקום',{fz:18,ac:['still']}],['מקלדת או קורא מסך','מסגרת בולטת וקישורים מודגשים',{fz:20,ac:['links'],on:['fo10']}],['כמו בהתחלה','ביטול של כל ההתאמות',{fz:18,ac:[]}]],FL13=['cr12','ws12','wm12','fo10','nt10','sn10','cl10','sm8'];
+const prof13=p=>{ac=[...p.ac];acSet();size(p.fz-fz);FL13.forEach(k=>{const v=(p.on||[]).includes(k)?1:0;S(k,v);document.body.classList.toggle(k,!!v)});if(tab==='cover')goTab('cover',true)};
+const ac13=access;access=function(msg){ac13();const w=E('section','pf13'),g=E('div','pg13'),st=stat8();if(typeof msg==='string')st.textContent=msg;w.append(E('h3','','מה הכי נוח לך?'),st,g);PRF.forEach(([t,x,p])=>{const b=btn8('',()=>{prof13(p);access('נבחר: '+t+'. נשמר במכשיר הזה.')});b.append(E('b','',t),E('small','',x));g.append(b)});const hd=$('dl').querySelector('.dh');hd?hd.after(w):$('dl').prepend(w);D1.scrollTop=0};$('ac7').onclick=()=>access();
+// Whoever asked the device itself for strong contrast gets it here too, until they choose otherwise
+try{if(matchMedia('(prefers-contrast:more)').matches&&localStorage.ac===undefined||matchMedia('(prefers-contrast:more)').matches&&localStorage.ac==='[]'&&!G('pc13',0)){ac=['contrast'];acSet();S('pc13',1)}}catch{}
+const land13=()=>{const k=$('bk'),own=tab==='lesson',lb=document.querySelector('body>.lab');k.toggleAttribute('role',false);if(!own&&tab!=='more')k.setAttribute('role','main');lb&&(tab==='more'?lb.setAttribute('role','main'):lb.removeAttribute('role'));
+ const h=document.querySelector(tab==='more'?'.lab h2':own?'#view h2':'#bk h1,#bk h2');if(h&&h.tagName==='H2'){h.setAttribute('role','heading');h.setAttribute('aria-level','1')}
+ k.querySelectorAll('.sit>h4,.bx8>h4,.bx8>div>h4').forEach(x=>{x.setAttribute('role','heading');x.setAttribute('aria-level','3')});
+ const z=$('zf');if(z)z.setAttribute('aria-label','עוד עמודים בנושא');
+ if(!own&&!k.querySelector('h1')&&k.querySelectorAll('h2').length===1)k.querySelectorAll('h3,h4').forEach(x=>{if(!x.hasAttribute('aria-level')){x.setAttribute('role','heading');x.setAttribute('aria-level',+x.tagName[1]-1)}});
+ [['.mem','לעילוי נשמת'],['.rec','עוד מן השיעור']].forEach(([q,t])=>{const e=document.querySelector('body>'+q);if(e){e.setAttribute('role','region');e.setAttribute('aria-label',t)}})};
+let l13=0;for(const id of['bk','view','lb'])new MutationObserver(()=>{clearTimeout(l13);l13=setTimeout(land13,120)}).observe($(id),{childList:true,subtree:true});land13();
+{const k=document.querySelector('.skip10');if(k)k.onclick=e=>{e.preventDefault();const m=tab==='lesson'?document.querySelector('main'):tab==='more'?document.querySelector('body>.lab'):$('bk');m.tabIndex=-1;m.focus({preventScroll:true});scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-64)})}}
 }
 }</script></body></html>
