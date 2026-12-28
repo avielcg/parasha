@@ -447,6 +447,39 @@ textarea{font:400 17px/1.6 Assistant,Arial,sans-serif;width:100%;min-height:104p
 <p style="margin-top:18px">ספריהם של אלה מוגנים בזכויות יוצרים. לכן בשיעור היומי הרעיונות שלהם מובאים בסיכום קצר עם קישור למקור, ולא בציטוט.</p></div></section>
 <dialog id="dlg" aria-labelledby="dt"><div class="dl" id="dl"></div></dialog>
 <footer class="band"><div class="in">הציטוטים נשלפים ישירות מטקסטי המקור של ספריא, ולא נכתבים מחדש. הרש״ר הירש מובא מן המקור הגרמני (1903) בתרגום של Claude. את ההסברים, הסרטונים, הכלים והפדיחות כותב Claude; לפני הלכה למעשה כדאי לשאול רב. הפדיחות מומצאות. הפרשות לפי לוח ארץ ישראל.<p class="lgl"><a href="#legal">מידע משפטי</a><a href="#legal-access">הצהרת נגישות</a><a href="#legal-privacy">פרטיות</a><a href="#legal-rights">זכויות ורישיונות</a></p></div></footer>
+<style>
+.t9{display:flex;flex-direction:column;gap:10px;margin:14px max(12px,3vw) 0}
+.t9 .big9{min-height:60px;font-size:20px;border-radius:20px}
+.r9{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t9 button,.r9 button,.d9 button{min-height:44px;border-radius:14px;padding:6px 14px;font:700 16px Assistant,Arial,sans-serif;cursor:pointer}
+.t9 .nb,.d9 .nb,.tm9,.nw9,.hi9{background:light-dark(#fffaf0f2,#262029f2);color:light-dark(#2a1a14,#f3ede6);border-radius:18px;padding:10px 14px;margin:0;border:1px solid #e2b54888}
+.hi9{font-size:19px}.nw9{font-weight:700}
+.v9{display:block;width:100%;background:none;border:0;color:inherit;font:700 24px/1.7 "Frank Ruhl Libre",serif!important;text-align:center}
+.ch9{border-radius:99px;padding:7px 14px;background:light-dark(#fff,#262029);color:light-dark(#2a1a14,#f3ede6);font-weight:700}
+.ch9.on{background:#1f7a46;color:#fff}
+.daf9{display:flex;align-items:center;gap:12px;text-align:start;width:100%}.daf9 img{width:96px;border-radius:12px}
+.wide9{display:block;width:100%;text-align:start;margin:6px 0;border:1px solid #e2b54888;background:light-dark(#fffaf0,#2c2530);color:light-dark(#2a1a14,#f3ede6)}
+.wide9 small{display:block;opacity:.75;font-weight:400}
+dialog.d9{width:min(620px,94vw);max-height:88vh;overflow:auto;border:2px solid #e2b548;border-radius:24px;padding:16px;background:light-dark(#fbf6ea,#1b161e);color:light-dark(#2a1a14,#f3ede6);margin:auto}
+dialog.d9::backdrop{background:#000a}
+.d9h{display:flex;justify-content:space-between;align-items:center;gap:8px}.d9 input[type=search],.d9 input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px;border:1px solid #e2b548;margin:6px 0}
+.d9 [aria-pressed=true]{background:#8a1735;color:#fff}
+dialog.d9.bd9w{width:100vw;height:100vh;max-width:none;max-height:none;text-align:center;border:0}
+.bd9t{font:900 clamp(80px,22vw,240px)/1 Assistant,Arial,sans-serif;margin:8px 0;direction:ltr}.bd9d{font:700 clamp(24px,4vw,46px) "Frank Ruhl Libre",serif;margin:0}
+.bd9l{font:900 clamp(28px,5vw,56px) "Frank Ruhl Libre",serif;margin:18px 0 6px}
+.bd9z{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.bd9z p{margin:0;border:1px solid #e2b548;border-radius:16px;padding:10px;font-size:20px}.bd9z b{display:block;font-size:34px}
+.mo9{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.mo9 i{font-style:normal;font-weight:700}.mo9 span b{display:block;font-size:18px}.mo9 span small{font-size:12px;opacity:.7}.mo9 span{border-radius:10px;padding:4px 0}.mo9 span.on{background:#8a1735;color:#fff}
+#dt9{cursor:pointer}#dt9 .sp9d{display:inline-block;background:#e2b548;color:#3a0a18;border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px}
+#ck9{cursor:pointer}#ck9[hidden]{display:none}#ck9.dig9 svg{display:none}#ck9.dig9{font-size:17px;margin-inline-end:auto}
+#ck9 svg{border-radius:50%;padding:2px;background:conic-gradient(#ffb627 var(--p,0%),#ffffff33 0)}
+.nocur9 .hero .cu{transition:none!important}
+.m9{background:#ffd54a;color:#2a1a14;border-radius:4px}
+.rest9 *{animation-play-state:paused!important}
+.off9{position:fixed;inset-inline:10px;top:66px;z-index:55;background:#4a0d1d;color:#fff;border-radius:14px;padding:8px 14px;text-align:center;font-weight:700}.off9[hidden]{display:none}
+.sy9{display:flex;gap:12px;align-items:center;margin:8px 0}.sy9 span{font-size:44px}.zm9{line-height:1.8!important}
+@media(min-width:700px) and (max-width:1099px){.t9{display:grid;grid-template-columns:1fr 1fr;align-items:start}.t9 .big9{grid-column:1/-1}}
+@media(min-width:1600px){.t9{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;font-size:20px}.t9 .big9{grid-column:1/-1}}
+</style>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי'],AL=['עליה א׳','עליה ב׳','עליה ג׳','עליה ד׳','עליה ה׳','עליות ו׳–ז׳'];
@@ -1862,4 +1895,129 @@ function loveBox(){const w=E('div');if(ev(key))return w;loveOf(key).then(o=>{if(
  db.collection('memorial').onSnapshot(s=>{mem={...mem,...Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))};memo()},()=>{});
  db.collection('lessons').orderBy('at','desc').limit(400).onSnapshot(s=>{clearTimeout(t);docs=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>due9(d.id));mine=mine.filter(m=>!docs.some(d=>d.id===m.id));ready=true;fillPar();draw()},()=>{clearTimeout(t);ready=true;draw()});
 })();
+// ---- Batch of 28.12.2026: the numbers chosen from the list of 1000. Everything personal stays on this device.
+const g9=(k,d)=>LSget(k,d),s9=LSset,WD9=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],first9=t=>String(t||'').split(/(?<=[.?!])\s/)[0];
+const lessonNow9=()=>{const L=[...docs,...mine].filter(d=>d.lesson&&due9(d.id)).sort((a,b)=>a.id<b.id?-1:1);return L[L.length-1]};
+const openLesson9=d=>{if(!d)return;week=d.week;key=d.key;part=d.part;pickId=d.id;mode='learn';fillPar();gate();goTab('lesson');draw()};
+const mins9=o=>Math.max(1,Math.round(JSON.stringify(o||'').replace(/<[^>]*>|"[a-z]+":/gi,'').split(/\s+/).length/130));
+const dlg9=(title,...n)=>{const w=E('dialog','d9'),h=E('div','d9h');w.addEventListener('close',()=>{hush();wake4(false);w.remove()});document.body.append(w);h.append(E('h2','',title),btn8('סגירה',()=>w.close()));w.append(h,...n);w.showModal();return w};
+const lsn9=d=>{const L=d.lesson;return[L.title,L.hook,L.verse?.explain,...(L.sections||[]).flatMap(s=>[s.view,s.life]),L.together,L.question,L.closing].filter(Boolean)};
+const share9=()=>{const d=lessonNow9(),t=(d?'השיעור של היום: '+d.lesson.title+'\n':'שיעור על הפרשה\n')+HERE7();open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+
+// 255-265, 268-271, 282-287: the top of the gate
+const cal9=()=>{const j=jday(),[a,m]=hd6(j),o=omer(j),f=fast6(j),out=[];
+ if(a===1&&m!=='Tishri'||a===30)out.push(['ראש חודש','יעלה ויבוא, הלל ומוסף.']);
+ if(o)out.push(['ספירת העומר','היום '+gm6(o)+' בעומר. סופרים בלילה.']);
+ if(f){const z=zday8(j);out.push(['יום צום','הצום נגמר בצאת הכוכבים, '+zF(z[10][1])+'. מי שחולה, בהיריון או מניקה שואל רב.'])}
+ if(wd(j)!==6&&noTach(j,sdr.n))out.push(['היום אין אומרים תחנון',(a===1||a===30?'בגלל ראש חודש.':chan(j)?'בגלל חנוכה.':'לפי הלוח של היום.')+' קהילות חלוקות בחלק מן הימים.']);
+ return out};
+function top9(T){const w=E('section','t9'),H=g9('hm8',[]),j=jday(),dd=dafOf(j),n=g9('nm9','');
+ const last=g9('ls4',null),cont=last&&last.k!=='cover'&&PG[last.k]?last.k:'lesson';
+ const big=btn8('▶ להמשיך: '+NM7(cont),()=>goTab(cont),'go big9');
+ const hi=E('div','r9');hi.append(E('b','hi9',n?'שלום, '+n+'!':'שלום וברכה!'),btn8(n?'שינוי שם':'איך קוראים לך?',b=>{const i=inp8('text','שם פרטי',n),ok=btn8('שמירה',()=>{s9('nm9',i.value.trim());goTab('cover',true)},'go');i.setAttribute('aria-label','שם פרטי');b.replaceWith(i,ok);i.focus()},'mini'),btn8('📤 שיתוף',share9,'mini'),btn8('🎧 להאזין',()=>goTab('listen'),'mini'));
+ const nw=E('p','nw9','חדש היום: שיעור, דף '+dd.d+(cal9()[0]?', '+cal9()[0][0]:''));
+ const q=E('div','r9'),cont9=(t,a,b)=>btn8(t,()=>quick9(a,b));q.append(cont9('⏱ יש לי שתי דקות',2,T),cont9('⏱ יש לי רבע שעה',15,T));
+ w.append(big,hi,nw,q);
+ const v=T.verse?.quote;if(v){const b=E('button','v9','״'+v+'״');b.setAttribute('aria-label','הגדלת הפסוק');b.onclick=()=>zoom9(v);const d=E('div','nb');d.append(E('b','','הפסוק של היום'),b);w.append(d)}
+ const h=T.halachot?.[0];if(h){const d=E('details','nb');d.append(E('summary','','ההלכה של היום: '+first9(h.explain)),E('p','',h.explain));w.append(d)}
+ if(T.question){const d=E('div','nb');d.append(E('b','','שאלה לפני שמתחילים'),E('p','q',T.question));w.append(d)}
+ for(const[t,x]of cal9()){const d=E('div','nb c9');d.append(E('b','',t),E('p','',x));w.append(d)}
+ const studied9=studied().includes(today),dafDone=(g9('df8',{})[dd.m]||[]).includes(dd.n),mk=E('div','r9');
+ [['השיעור',studied9,mins9(T.sections)+mins9(T.hook)],['הדף היומי',dafDone,12]].forEach(([t,on,m])=>{const s=E('span','ch9'+(on?' on':''),(on?'✓ ':'○ ')+t+' · כ־'+m+' דקות');mk.append(s)});w.append(mk);
+ const dc=E('button','nb daf9');dc.append(E('b','','הדף היומי: '+dd.m+' '+dd.d));dc.onclick=()=>goTab('daf');w.append(dc);
+ jget('data/daf/'+j+'.json').then(X=>{const s=X.steps?.[0]?.s;if(s)dc.prepend(pic(s,X.title))}).catch(()=>{});
+ const tm=addD(il9(),1),yd=[...docs,...mine].filter(d=>d.lesson&&d.id<il9()).sort((a,b)=>a.id<b.id?-1:1).pop();
+ if(yd){const b=btn8('השיעור הקודם, למי שהחמיץ: '+yd.lesson.title,()=>openLesson9(yd),'wide9');w.append(b)}
+ jget('data/days.json').then(L=>L.includes(tm)?jget('data/days/'+tm+'.json'):{}).then(f=>{if(f.lesson)w.append(E('p','tm9','מחר נלמד: '+f.lesson.title))}).catch(()=>{});
+ return w}
+function quick9(m,T){const n=[E('p','ask',m<5?'שתי דקות: רעיון אחד וכלי אחד.':'רבע שעה: מסלול בארבעה צעדים.')];
+ if(m<5)n.push(E('h3','',T.title),E('p','',T.hook),E('p','',first9(T.together)),...(T.tools?.[0]?[E('p','ask',T.tools[0].name+': '+T.tools[0].how)]:[]));
+ else[['1. השיעור של היום, חמש דקות',()=>openLesson9(lessonNow9())],['2. הדף היומי, בקיצור, חמש דקות',()=>goTab('daf')],['3. פרק תהילים, שלוש דקות',()=>goTab('day')],['4. צדיק היום, שתי דקות',()=>goTab('tz')]].forEach(([t,f])=>n.push(btn8(t,()=>{d.close();f()},'wide9')));
+ const d=dlg9(m<5?'יש לי שתי דקות':'יש לי רבע שעה',...n)}
+// 252, 289, 290: order of the gate, and the synagogue board
+const home9=home7;home7=function(d,T,...r){const w=home9(d,T,...r),S=[...w.children],ord=g9('or9',[]),name=s=>s.querySelector(':scope>h2')?.textContent;
+ GR7.map(g=>g[0]).sort((a,b)=>(ord.indexOf(a)+1||99)-(ord.indexOf(b)+1||99)).forEach(t=>{const s=S.find(x=>name(x)===t);if(s)w.append(s)});
+ S.filter(s=>s.matches('.hs8,.hs9')).forEach(s=>w.append(s));
+ const z=E('section','cs hs8');z.append(btn8('לשנות את סדר הכרטיסים',order9),btn8('מסך בית כנסת',board9));w.append(z);w.prepend(top9(T));return w};
+function order9(){const w=E('div'),f=()=>{const o=g9('or9',[]),L=GR7.map(g=>g[0]).sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99));w.replaceChildren(...L.map((t,i)=>{const r=E('div','r9'),mv=k=>{const A=[...L];[A[i],A[i+k]]=[A[i+k],A[i]];s9('or9',A);f()};r.append(E('b','',t));if(i)r.append(btn8('למעלה',()=>mv(-1),'mini'));if(i<L.length-1)r.append(btn8('למטה',()=>mv(1),'mini'));return r}))};f();const d=dlg9('סדר הכרטיסים בשער',w,btn8('שמירה וחזרה לשער',()=>{d.close();goTab('cover',true)},'go'))}
+function board9(){const d=lessonNow9(),c=E('div','bd9t'),dt=E('p','bd9d'),z=E('div','bd9z');let iv=0;
+ const tick=()=>{c.textContent=IL9({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});const j=jday(),Z=zday8(iso(new Date())),now=Date.now(),nx=Z.filter(x=>+x[1]>now).slice(0,4);dt.textContent='יום '+WD9[wd(j)]+', '+heb(new Date(j+'T12:00'));z.replaceChildren(...nx.map(x=>{const p=E('p');p.append(E('span','',x[0]),E('b','',zF(x[1])));return p}))};
+ const w=dlg9('שיעור על הפרשה',c,dt,E('h3','bd9l',d?d.lesson.title:''),E('p','',d?.lesson.question||''),z);w.classList.add('bd9w');tick();iv=setInterval(tick,5000);w.addEventListener('close',()=>clearInterval(iv));wake4(true);w.requestFullscreen?.().catch(()=>{})}
+
+// 274-280: the date card and the clock
+const clk9=()=>g9('ck9s',{dig:0,hide:0});
+function skin9(){const c=$('ck9');if(!c)return;const o=clk9();c.classList.toggle('dig9',!!o.dig);c.hidden=!!o.hide;
+ const Z=zday8(iso(new Date())),a=+Z[1][1],b=+Z[9][1],n=Date.now(),p=Math.min(100,Math.max(0,(n-a)/(b-a)*100));c.style.setProperty('--p',p+'%');
+ const left=Math.max(0,Math.round((b-n)/6e4)),txt=n>a&&n<b?'לשקיעה: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' שעות':n<a?'לפני הנץ':'אחרי השקיעה';c.title=txt;const e=$('sk9');if(e)e.textContent='☀ '+txt}
+function month9(){let base=jday(),off=0;const w=E('div'),f=()=>{let d=base,k=off;const start=x=>{while(hd6(x)[0]!==1)x=addD(x,-1);return x};d=start(d);while(k>0){d=start(addD(d,32));k--}while(k<0){d=start(addD(d,-1));k++}
+  const m=hd6(d)[1],g=E('div','mo9');['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].forEach(x=>g.append(E('i','',x)));for(let i=0;i<wd(d);i++)g.append(E('span'));let x=d;while(hd6(x)[1]===m){const c=E('span',x===jday()?'on':'');c.append(E('b','',gm6(hd6(x)[0])),E('small','',+x.slice(8)+'.'+ +x.slice(5,7)));if(fast6(x))c.title='צום';g.append(c);x=addD(x,1)}
+  const nav=E('div','r9');nav.append(btn8('חודש קודם',()=>{off--;f()}),btn8('היום',()=>{off=0;f()}),btn8('חודש הבא',()=>{off++;f()}));w.replaceChildren(E('h3','',hm8[m]||m),g,nav)};f();dlg9('לוח החודש',w)}
+const fill09=fill9;fill9=function(w){fill09(w);if(w.querySelector('#sk9'))return;const tx=w.querySelector('.tx9');if(!tx)return;const s=E('span','gr9');s.id='sk9';tx.append(s);
+ const c=cal9()[0],o=omer(jday());if(c||o||wd(jday())===5)tx.append(E('span','sp9d',c?c[0]:o?'בעומר':'ערב שבת'));
+ w.tabIndex=0;w.setAttribute('role','button');w.onclick=month9;w.onkeydown=e=>{if(e.key==='Enter')month9()};setTimeout(skin9)};
+{const c=$('ck9');if(c){c.tabIndex=0;c.setAttribute('role','button');c.onclick=()=>goTab('day');c.onkeydown=e=>{if(e.key==='Enter')goTab('day')};skin9();setInterval(skin9,3e4)}}
+
+// 272-273: the curtain opens by itself once a day; a touch skips it
+const cover9=PG.cover;PG.cover=()=>{const k=il9();if(g9('cur9','')===k)document.body.classList.add('nocur9');else{document.body.classList.remove('nocur9');s9('cur9',k)}return cover9()};
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.hero:not(.open)'))document.body.classList.add('nocur9')},true);
+
+// 283 and 450: what was learned this week, and the accessibility statement
+const cover99=PG.cover;PG.cover=()=>{const R=cover99(),W=weekL(),done=new Set([...studied(),...Object.keys(LSget('rd8',{}))]);R.forEach(x=>x.querySelectorAll?.('.wk6 button').forEach((b,p)=>{const l=W.filter(y=>y.part===p).pop();if(l&&done.has(l.id)){b.prepend('✓ ');b.title='כבר נלמד'}}));return R};
+const legal9=PG.legal;PG.legal=()=>{const R=legal9();R[0].querySelector('#lg-access ul')?.append(E('li','','הסתרת הניקוד, זכוכית מגדלת לפסוק, גרסה בלשון פשוטה, סיכום בסמלים, שעון בספרות בלבד ואפשרות להסתיר אותו. הכול בתפריט הנגישות.'));return R};
+
+// 307: swipe between the lessons of the week
+let sx9=null;document.addEventListener('touchstart',e=>{sx9=tab==='lesson'&&!D1.open&&!e.target.closest('button,input,select,a,.cs,table,svg,canvas')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!sx9)return;const dx=e.changedTouches[0].clientX-sx9[0],dy=e.changedTouches[0].clientY-sx9[1];sx9=null;if(Math.abs(dx)<110||Math.abs(dy)>60)return;const L=weekL(),i=L.findIndex(d=>d.part===part),n=L[i+(dx>0?1:-1)];if(n){openLesson9(n);scrollTo(0,0)}},{passive:true});
+
+// 293-304: a search of everything
+const norm9=t=>bare(String(t||'')).replace(/[״׳"'.,:;?!()]/g,' ').replace(/\s+/g,' ').trim();
+const near9=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return n+(a.length-i)+(b.length-j)<=1};
+let IX9=null;
+async function index9(){if(IX9)return IX9;const O=[],add=(type,title,text,go)=>O.push({type,title,n:norm9(title+' '+text),go});
+ [...docs,...mine].filter(d=>d.lesson&&due9(d.id)).forEach(d=>{const L=d.lesson,go=()=>openLesson9(d);add('שיעור',L.title,lsn9(d).join(' '),go);
+  (L.modern||[]).forEach(m=>add('מפרש',m.name+' · '+L.title,m.idea+' '+m.life,go));(L.jokes||[]).forEach(j=>add('פדיחה',j.title,j.text,go))});
+ (LEAF?.jokes||[]).forEach(([t,x])=>add('פדיחה',t,x,()=>goTab('quiz')));
+ TZ.forEach(z=>add('צדיק',z.n,[z.hook,...(z.life||[]),...(z.st||[]).flatMap(s=>[s.t,s.x])].join(' '),()=>go8('tz',z.n)));
+ try{const x=await jget('data/extra.json');await Promise.all(x.daf.filter(d=>d<=jday()).map(d=>jget('data/daf/'+d+'.json').then(X=>add('דף',X.m+' '+X.d+': '+X.title,[X.intro,...X.steps.flatMap(s=>[s.t,s.q,s.x])].join(' '),()=>goTab('daf'))).catch(()=>{})))}catch{}
+ const k=key;await Promise.all([0,1,2,3,4,5].map(p=>load(k,p).then(D=>Object.entries(D.src).forEach(([g,L])=>L.forEach(s=>add(g==='torah'?'פסוק':'מפרש',(g==='torah'?'':NM[g]+', ')+s[1],(g==='torah'?'':NM[g]+' ')+s[3],()=>dlg9((NM[g]||'')+' '+s[1],E('p','v9',s[3])))))).catch(()=>{})));
+ return IX9=O}
+function mark9(q){const R=document.querySelector('#bk'),V=$('view');for(const root of[R,V]){if(!root)continue;const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),hit=[];while(W.nextNode()){const n=W.currentNode;if(n.data.includes(q)&&!n.parentElement.closest('button,select,textarea'))hit.push(n)}hit.slice(0,40).forEach(n=>{const i=n.data.indexOf(q),r=document.createRange(),m=E('mark','m9');r.setStart(n,i);r.setEnd(n,i+q.length);r.surroundContents(m)})}
+ const f=document.querySelector('.m9');if(f){let p=f;while(p=p.parentElement?.closest('details:not([open])'))p.open=true;f.scrollIntoView({block:'center'})}}
+function search9(q0=''){const i=inp8('search','מילה, מפרש, פסוק, צדיק',q0),types=['הכול','שיעור','מפרש','פסוק','דף','פדיחה','צדיק'],box=E('div'),recent=E('div','r9'),chips=E('div','r9'),dl=E('datalist');let type='הכול',O=[],seq=0;i.setAttribute('aria-label','חיפוש בכל האפליקציה');dl.id='dl9';i.setAttribute('list','dl9');
+ const run=()=>{const q=norm9(i.value),ws=q.split(' ').filter(Boolean);if(!ws.length){box.replaceChildren(E('p','ref','כתבו מילה. אפשר גם לדבר: לוחצים על המיקרופון במקלדת הטלפון.'));return}
+  const P=O.filter(o=>type==='הכול'||o.type===type);let R=P.filter(o=>ws.every(w=>o.n.includes(w))),fz=false;if(!R.length){R=P.filter(o=>{const V=o.n.split(' ');return ws.every(w=>o.n.includes(w)||w.length>3&&V.some(v=>near9(v,w)))});fz=R.length>0}
+  box.replaceChildren(E('p','ref',(fz?'לא נמצא בדיוק. אלה תוצאות קרובות: ':'')+R.length+' תוצאות'),...R.slice(0,40).map(o=>{const b=btn8(o.title,()=>{const L=[i.value.trim(),...g9('rs9',[]).filter(x=>x!==i.value.trim())].slice(0,5);s9('rs9',L);const word=i.value.trim();d.close();o.go();setTimeout(()=>mark9(word),600)},'wide9');b.append(E('small','',o.type));return b}))};
+ types.forEach(t=>{const b=btn8(t,()=>{type=t;[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c===b));run()},'mini');b.setAttribute('aria-pressed',t===type);chips.append(b)});
+ g9('rs9',[]).forEach(t=>recent.append(btn8(t,()=>{i.value=t;run()},'mini')));
+ i.oninput=()=>{clearTimeout(seq);seq=setTimeout(run,150)};
+ const d=dlg9('חיפוש בכל האפליקציה',i,dl,recent,chips,box);box.append(E('p','','טוען…'));index9().then(x=>{O=x;dl.replaceChildren(...x.filter(o=>o.type!=='פסוק'&&o.type!=='מפרש').slice(0,200).map(o=>{const e=E('option');e.value=o.title;return e}));run()});i.focus()}
+const all09=all7;all7=function(f){all09(f);const l=$('dl').querySelector('.al7');l?.prepend(btn8('🔎 חיפוש בתוך כל האפליקציה',()=>{D1.close();IX9=null;search9(l.querySelector('input')?.value||'')},'go'))};
+
+// 342-343: rest the animations when hidden or when the battery is low
+let low9=false;const still9=()=>{const off=document.hidden||low9;document.body.classList.toggle('rest9',off);document.querySelectorAll('svg').forEach(s=>{try{off?s.pauseAnimations():calm()||s.unpauseAnimations()}catch{}})};
+document.addEventListener('visibilitychange',still9);navigator.getBattery?.().then(b=>{const f=()=>{low9=!b.charging&&b.level<.2;still9()};b.onlevelchange=b.onchargingchange=f;f()}).catch(()=>{});
+
+// 371-380: without a connection
+const bar9=E('div','off9','אין חיבור לאינטרנט. מה שכבר נשמר בטלפון ממשיך לעבוד.');bar9.setAttribute('role','status');document.body.append(bar9);
+const net9=()=>bar9.hidden=navigator.onLine;addEventListener('online',net9);addEventListener('offline',net9);net9();
+async function files9(){const x=await jget('data/extra.json').catch(()=>({daf:[],week:[]})),days=(await jget('data/days.json').catch(()=>[])).slice(-6),j=jday(),wk=shabNow();
+ return{'השיעורים של השבוע':days.filter(due9).flatMap(d=>['days/'+d,'plus/'+d]),'הדפים היומיים':x.daf.filter(d=>d>=addD(j,-1)).slice(0,7).map(d=>'daf/'+d),'תוכן השבת':x.week.filter(d=>d>=addD(wk,-7)).flatMap(d=>['week/'+d,'plus/'+d]),'הסידור':['siddur_mizrach','siddur_sefard','siddur_ashkenaz','siddur_x'],'תהילים':['tehillim'],'שאר הדפים':['segulot','emuna','book','art','ley','devarim','tz','more','yomi','haf','tools','index','halacha','events','sum','topics','days','extra']}}
+async function down9(st){const G=await files9(),F=[...new Set(Object.values(G).flat())];let n=0,bad=0;for(const f of F){if(st)st.textContent='מוריד '+(++n)+' מתוך '+F.length;try{const u=new URL('data/'+f+'.json',location.href).href,r=await fetch(u,{cache:'no-cache'});if(r.ok)await(await caches.open('parasha-1')).put(u,r);else if(!f.startsWith('plus/'))bad++}catch{bad++}}if(st)st.textContent=bad?'ירד חלקית. '+bad+' קבצים לא ירדו.':'הכול נשמר. אפשר ללמוד גם בלי רשת. זמני שבת מחושבים בטלפון בכל מקרה.'}
+function offline9(){const st=E('p','ref'),list=E('ul','ls8'),site=!window.claude&&'serviceWorker'in navigator;st.setAttribute('role','status');
+ const save=btn8('שמירת השיעור האחרון כקובץ',()=>{const d=lessonNow9();if(!d)return;const t=[d.lesson.title,d.lesson.hook,...(d.lesson.sections||[]).flatMap(s=>['״'+s.quote+'״',s.view,s.life]),d.lesson.together,d.lesson.question,d.lesson.closing].filter(Boolean).join('\n\n');save8(d.lesson.title+'.txt',new Blob(['\ufeff'+t],{type:'text/plain'}),st)});
+ dlg9('בלי אינטרנט',...(site?[btn8('להוריד את כל השבוע',async b=>{b.disabled=true;await down9(st);await show();b.disabled=false},'go')]:[E('p','','כאן, בתוך Claude, צריך חיבור. ההורדה עובדת באתר הציבורי.')]),st,save,E('h3','','מה שמור בטלפון'),list);
+ async function show(){if(!site||!window.caches){return}const G=await files9(),items=[];for(const[t,F]of Object.entries(G)){const m=await Promise.all(F.map(f=>caches.match(new URL('data/'+f+'.json',location.href).href,{ignoreSearch:true}))),k=m.filter(Boolean).length;items.push(E('li','',(k&&k>=F.filter(f=>!f.startsWith('plus/')).length?'✓ ':'○ ')+t+': '+k+' מתוך '+F.length))}list.replaceChildren(...items)}show()}
+if(!window.claude&&'serviceWorker'in navigator&&new Date().getDay()===4&&g9('dl9','')!==il9())setTimeout(()=>{if(navigator.onLine){s9('dl9',il9());down9()}},15000);
+
+// 438-449: reading
+const NQ9=/[\u05b0-\u05bc\u05c1\u05c2\u05c7]/g,orig9=new Map();let mo9=null;
+function unvowel9(root){const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(W.nextNode()){const n=W.currentNode;NQ9.lastIndex=0;if(NQ9.test(n.data)){orig9.set(n,n.data);n.data=n.data.replace(NQ9,'')}}}
+function nikud9(){const off=!!g9('nq9',0);mo9?.disconnect();if(off){unvowel9(document.body);mo9=new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(n=>unvowel9(n.nodeType===3?n.parentNode:n))));mo9.observe(document.body,{childList:true,subtree:true})}else{orig9.forEach((v,n)=>n.data=v);orig9.clear()}}
+function zoom9(t){let s=40;const p=E('p','v9 zm9',t),r=E('div','r9');const size=k=>{s=Math.max(28,Math.min(90,s+k));p.style.fontSize=s+'px'};size(0);r.append(btn8('להגדיל',()=>size(8),'go'),btn8('להקטין',()=>size(-8)));dlg9('זכוכית מגדלת',p,r)}
+function plain9(){const d=lessonNow9();if(!d)return;const L=d.lesson,n=[E('p','ask',L.title),E('p','',L.verse?.explain||L.hook)];Object.values(L.plain||{}).forEach(t=>n.push(E('p','',t)));if(L.kids?.story)n.push(E('h3','','כמו שמספרים לילד'),E('p','',L.kids.story));if(L.tools?.[0])n.push(E('h3','','מה עושים'),E('p','',L.tools[0].how));dlg9('בלשון פשוטה',...n)}
+function pics9s(){const d=lessonNow9();if(!d)return;jget('data/plus/'+d.id+'.json').then(P=>{const I=['📖','💡','🤝','🌱','❤️'];dlg9('סיכום בסמלים',...P.sum.slice(0,5).map((t,i)=>{const r=E('div','nb sy9');r.append(E('span','',I[i]),E('p','',t));return r}))}).catch(()=>dlg9('סיכום בסמלים',E('p','','הסיכום לשיעור הזה עוד לא מוכן.')))}
+const read9=()=>{const w=E('div','ac8 r9'),n=btn8('',()=>{s9('nq9',g9('nq9',0)?0:1);nikud9();f()}),f=()=>{n.textContent='ניקוד: '+(g9('nq9',0)?'מוסתר':'מוצג');n.setAttribute('aria-pressed',!!g9('nq9',0))};f();
+ w.append(n,btn8('בלשון פשוטה',plain9),btn8('סיכום בסמלים',pics9s),btn8('זכוכית לפסוק',()=>zoom9(lessonNow9()?.lesson.verse?.quote||'')),btn8('בלי אינטרנט',offline9));return w};
+const access09=access;access=function(){access09();const o=clk9(),mk=(t,k)=>{const b=btn8('',()=>{const c=clk9();c[k]=c[k]?0:1;s9('ck9s',c);skin9();f()}),f=()=>{const c=clk9();b.textContent=t+': '+(c[k]?'כן':'לא');b.setAttribute('aria-pressed',!!c[k])};f();return b},r=E('div','ac8 r9');r.append(mk('שעון בספרות בלבד','dig'),mk('להסתיר את השעון','hide'));$('dl').append(E('h3','','שעון'),r,E('h3','','קריאה'),read9())};
+if(g9('nq9',0))nikud9();
 }</script></body></html>
