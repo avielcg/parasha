@@ -415,6 +415,20 @@ textarea{font:400 17px/1.6 Assistant,Arial,sans-serif;width:100%;min-height:104p
 <style>
 .rec{background:var(--sky);color:#fff}.rec h2{font-size:clamp(28px,5vw,38px)}.rec dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 32px;margin:18px 0 0}.rec dt{font:700 1.25em "Frank Ruhl Libre",serif}.rec dd{margin:2px 0 0}.rec h3{margin-top:30px;font-size:1.4em}.jokes+.band+.rec{margin-top:0}
 </style>
+<style>
+#ck9{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;margin-inline-end:auto;color:#ffe9b0;font:800 13px/1 Assistant,Arial,sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
+#tb #lg7:has(+#ck9){margin-inline-end:auto}
+#ck9 svg{width:32px;height:32px;filter:drop-shadow(0 2px 4px #0006)}
+@media(min-width:700px){#ck9{flex-direction:row;gap:9px;font-size:24px}#ck9 svg{width:46px;height:46px}}
+@media(max-width:359px){#ck9 svg{display:none}}
+#dt9{position:relative;display:flex;align-items:center;gap:14px;margin:12px 12px 0;padding:12px 16px;border-radius:24px;background:linear-gradient(120deg,#6d1330,#8a1735 55%,#4a0d24);border:2px solid #e2b548;box-shadow:0 12px 30px #0000003d;color:#fff;text-align:start}
+#dt9 .lf{flex:none;width:64px;border-radius:14px;overflow:hidden;background:#fff8e6;color:#4a0d1d;text-align:center;box-shadow:0 4px 12px #0005}
+#dt9 .lf small{display:block;background:#e2b548;font:800 13px/1.8 Assistant,Arial,sans-serif}
+#dt9 .lf b{display:block;font:900 30px/1.35 "Frank Ruhl Libre",serif}
+#dt9 .tx9{min-width:0}
+#dt9 .he9{display:block;font:900 23px/1.25 "Frank Ruhl Libre",serif;color:#ffe29a}
+#dt9 .gr9{display:block;font:700 16px/1.4 Assistant,Arial,sans-serif;color:#fff}
+</style>
 <section class="rec band"><div class="in"><h2>רבנים עם מהלכים חזקים על הפרשה</h2>
 <h3>כבר בתוך השיעורים</h3><dl>
 <div><dt>בן איש חי</dt><dd>רבי יוסף חיים מבגדאד. דרשות עם משלים, רמזים והוראה מעשית לבית.</dd></div>
@@ -441,7 +455,8 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const dm=s=>{const[y,m,d]=s.split('-');return +d+'.'+ +m+'.'+y};
 const bare=s=>s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/\u05be/g,' ');
 let mode='learn',TOP=null,WS=null,habits={},own=false,sug={},favs={},fbs={},fbId=null,draft={},dls=null,tick=0,HAL={},mem={},fixed=[],fixReady=false,stopFilm=()=>{},tts=null,ix,week,key,part,docs=[],mine=[],pickId=null,db=null,ask=null,busy=false,speaking=false,ready=false,cache={},files={};
-const now=new Date(),today=iso(now);
+const il9=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),due9=id=>!/^\d{4}-\d\d-\d\d/.test(id)||id.slice(0,10)<=il9();
+const now=new Date(),today=il9();
 const file=k=>files[k]??=fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete files[k];throw e});
 const load=(k,p)=>cache[k+p]??=file(k).then(a=>{const d=a.parts[p];d.by={};for(const[g,v]of Object.entries(d.src))for(const x of v)d.by[x[0]]={id:x[0],g,ref:x[1],link:x[2],text:x[3],per:x[4]};return d}).catch(e=>{delete cache[k+p];throw e});
 // Finds the quote in the source by its letters only, and returns the source's own wording.
@@ -820,7 +835,7 @@ const tease=d=>{const T=d.lesson,w=TEASE[d.id]||T.tease;if(w)return{hints:[],...
 const scene=(T,k)=>{if(/^k\d$/.test(k))return BOOK.kids[+k[1]]?.s;if(/^f\d$/.test(k))return FILM.scenes[+k[1]]?.s;if(k[0]==='c'&&/^c\d$/.test(k))return T.clip?.[+k[1]]?.svg;const[i,n]=k.split('/');return T.eyes?.find(e=>e.id===i)?.scenes[+n]?.svg};
 const CROWN='<svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="#ffe08a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 112L34 44l40 30 36-54 36 54 40-30-16 68z" fill="#e2b548" fill-opacity=".35"/><path d="M50 112h120M54 98h112"/><path d="M14 122q96-22 192 0"/></g><g fill="#ffe08a"><circle cx="34" cy="38" r="8"/><circle cx="110" cy="14" r="9"/><circle cx="186" cy="38" r="8"/><circle cx="74" cy="70" r="5"/><circle cx="146" cy="70" r="5"/></g><g fill="#fff3cf"><circle cx="82" cy="105" r="4"/><circle cx="110" cy="105" r="5"/><circle cx="138" cy="105" r="4"/></g></svg>';
 const svgEl=(t,c)=>{const n=document.importNode(new DOMParser().parseFromString(t.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'),'image/svg+xml').documentElement,true);if(c)n.setAttribute('class',c);return n};
-function coverPage(){clearTimeout(covT);const W0=weekL(),S6=LEAF&&LEAF.date===shabNow()&&(LEAF.key!==key||!W0.length)?{id:LEAF.date,key:LEAF.key,part:6,next:1,lesson:{title:LEAF.title,clip:[0,3,5,6,8].map(i=>({svg:FILM.scenes[i].s})),sections:LEAF.secs,halachot:LEAF.hal,jokes:LEAF.jokes}}:0,W=S6?[S6]:W0,d=W.find(x=>x.id===covId)||W[W.length-1];if(!d)return[leaf(E('h2','',subj(key)),E('p','sub','השיעור הראשון של השבוע יגיע לכאן בבוקר.'))];covId=d.id;const T=d.lesson,X=tease(d),q=calm(),he=E('div','hero'),sc=E('div','sc'),em=E('div','em'),tx=E('div','tx'),pr=E('div','pr'),h1=E('h1'),bt=E('div','bt'),bt7=E('p','bt7'),D=LSget('deds',[]);
+function coverPage(){clearTimeout(covT);const W0=weekL(),S6=LEAF&&LEAF.date===shabNow()&&!(new Date(il9()+'T12:00').getDay()===6&&LEAF.date>il9())&&(LEAF.key!==key||!W0.length)?{id:LEAF.date,key:LEAF.key,part:6,next:1,lesson:{title:LEAF.title,clip:[0,3,5,6,8].map(i=>({svg:FILM.scenes[i].s})),sections:LEAF.secs,halachot:LEAF.hal,jokes:LEAF.jokes}}:0,W=S6?[S6]:W0,d=W.find(x=>x.id===covId)||W[W.length-1];if(!d)return[leaf(E('h2','',subj(key)),E('p','sub','השיעור הראשון של השבוע יגיע לכאן בבוקר.'))];covId=d.id;const T=d.lesson,X=tease(d),q=calm(),he=E('div','hero'),sc=E('div','sc'),em=E('div','em'),tx=E('div','tx'),pr=E('div','pr'),h1=E('h1'),bt=E('div','bt'),bt7=E('p','bt7'),D=LSget('deds',[]);
  document.body.classList.toggle('quiet',q);const B=[...X.beats.map(([k,t])=>({s:scene(T,k)||T.clip?.[0]?.svg,t})),{s:T.clip?.[4]?.svg||T.clip?.[0]?.svg,t:T.title,end:1}],im=B.map(b=>{const i=b.s?pic(b.s,''):E('img');sc.append(i);return i});B.forEach(()=>pr.append(E('i')));
  let i=-1,run=0;const show=n=>{i=n;im.forEach((m,j)=>m.className=j===i?'on':'');[...pr.children].forEach((p,j)=>p.className=j<=i?'on':'');bt7.replaceChildren(E('span','',B[i].t))},
  play=async voice=>{const me=++run;clearTimeout(covT);hush();for(let n=0;n<B.length;n++){if(me!==run||!he.isConnected)return;show(n);const t0=Date.now();if(voice)await say(B[n].t);if(me!==run)return;const left=Math.max(voice?700:0,(voice?2600:3300+B[n].t.length*42)-(Date.now()-t0));if(n<B.length-1)await new Promise(r=>covT=setTimeout(r,left))}},
@@ -835,7 +850,7 @@ function coverPage(){clearTimeout(covT);const W0=weekL(),S6=LEAF&&LEAF.date===sh
  const tk=E('div','tk'),num=(n,t,w)=>{const x=E('div',w||'');x.append(E('b','',n),t);tk.append(x)};num(T.sections.length,d.next?'מקורות מפורשים':'מפרשים על פסוק אחד');num((T.halachot||[]).length,'הלכות לחיים');num((T.jokes||[]).length,d.next?'פדיחות לשולחן':'פדיחות לסיום');if(X.take)num(X.take,'ומה לוקחים הביתה',' w'.trim());N.push(tk);
  const g2=E('button','go','להיכנס לשיעור');g2.onclick=enter;g2.style.cssText='margin-top:24px;min-height:56px;font-size:19px;width:100%';N.push(g2);
  const h=E('h2','','מה עוד יש כאן');h.style.marginTop='42px';
- const p8=E('button','go','העלון הצבעוני להדפסה');p8.style.marginTop='22px';p8.onclick=printPanel;const rb=E('div','rib'),dd=dafOf(jday());[['film','סרטון הפרשה','עם קריין',FILM.scenes[6].s,'#7a2f9a'],['daf','הדף היומי',dd.m+' '+dd.d,DAFS[Object.keys(DAFS).sort()[0]].steps[0].s,'#17867b'],['read','קוראים ביחד','תהילים, דברים ושבת',FILM.scenes[0].s,'#2b46a8'],['siddur','תפילון','כל תפילות החול',CN.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'),'#a8263c']].forEach(([k,t,x,sv,c])=>{const b=E('button');b.style.setProperty('--c',c);b.append(pic(sv),E('span','',t),E('i','',x));b.onclick=()=>goTab(k);rb.append(b)});const sg6=segCard(),sc6=[4,5].includes(new Date().getDay())?[shabCard()]:[],rm=remBtn(),bx=[...sc6,...(sg6?[sg6]:[])].map((x,i)=>{const l=leaf(x);l.querySelector('.row4').remove();if(i)l.classList.add('nxt');return l});return[he,home7(d,T,enter,sg6,sc6,rm,p8,N)]}
+ const p8=E('button','go','העלון הצבעוני להדפסה');p8.style.marginTop='22px';p8.onclick=printPanel;const rb=E('div','rib'),dd=dafOf(jday());[['film','סרטון הפרשה','עם קריין',FILM.scenes[6].s,'#7a2f9a'],['daf','הדף היומי',dd.m+' '+dd.d,DAFS[Object.keys(DAFS).sort()[0]].steps[0].s,'#17867b'],['read','קוראים ביחד','תהילים, דברים ושבת',FILM.scenes[0].s,'#2b46a8'],['siddur','תפילון','כל תפילות החול',CN.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'),'#a8263c']].forEach(([k,t,x,sv,c])=>{const b=E('button');b.style.setProperty('--c',c);b.append(pic(sv),E('span','',t),E('i','',x));b.onclick=()=>goTab(k);rb.append(b)});const sg6=segCard(),sc6=[4,5].includes(new Date().getDay())?[shabCard()]:[],rm=remBtn(),bx=[...sc6,...(sg6?[sg6]:[])].map((x,i)=>{const l=leaf(x);l.querySelector('.row4').remove();if(i)l.classList.add('nxt');return l});return[date9(),he,home7(d,T,enter,sg6,sc6,rm,p8,N)]}
 // ---- Second round: film, daily daf, Shabbat times, shared reading, siddur, calendar, and the colour leaflet.
 let FILM=null,DAFS={},LEAF=null,LEY={},GO6=0;
 const need=(u=>f=>u[f]??=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()}).catch(e=>{delete u[f];throw e}))({});
@@ -1586,6 +1601,23 @@ document.addEventListener('click',e=>{const l=e.target.closest?.('a[href^="#lega
 function goTab(k,first){if(k==='more')labs7();clearTimeout(covT);film6stop();hush();tab=k;document.body.dataset.tab=k;mark7();$('bk').replaceChildren(...PG[k]());foot();if(!first){scrollTo(0,0);try{history.replaceState(null,'','#'+k)}catch{}}}
 
 document.querySelector('body>footer').before(zf);document.querySelector('main').prepend($('doors'),document.querySelector('header .bar'),$('days'));$('mn7').onclick=()=>all7();$('fn7').onclick=()=>all7(true);$('lg7').onclick=()=>goTab('cover');
+// The clock in the top bar stays on every page. Both it and the date card on the gate use Israel time.
+const IL9=(o,d=new Date(),l='he-IL')=>new Intl.DateTimeFormat(l,{timeZone:'Asia/Jerusalem',...o}).format(d);
+const date9=()=>{const w=E('section');w.id='dt9';w.setAttribute('aria-label','התאריך היום');fill9(w);return w};
+const hy9=y=>{let n=y%1000,s='';for(const[v,c]of[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק']])while(n>=v){s+=c;n-=v}for(const[v,c]of[[90,'צ'],[80,'פ'],[70,'ע'],[60,'ס'],[50,'נ'],[40,'מ'],[30,'ל'],[20,'כ'],[10,'י'],[9,'ט'],[8,'ח'],[7,'ז'],[6,'ו'],[5,'ה'],[4,'ד'],[3,'ג'],[2,'ב'],[1,'א']])while(n>=v){s+=c;n-=v}s=s.replace('יה','טו').replace('יו','טז');return s.slice(0,-1)+'״'+s.slice(-1)};
+function fill9(w){const t=IL9({year:'numeric',month:'2-digit',day:'2-digit'},new Date(),'en-CA'),j=jday(),night=j>t,H=new Date(j+'T12:00'),y=+Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebrew',{year:'numeric'}).formatToParts(H).map(x=>[x.type,x.value])).year,[dd,...mm]=heb(H).split(' '),k=t+j;if(w.dataset.k===k)return;w.dataset.k=k;
+ const lf=E('div','lf'),tx=E('div','tx9');lf.setAttribute('aria-hidden','true');lf.append(E('small','',mm.join(' ').replace(/^ב/,'')),E('b','',dd));
+ tx.append(E('span','he9',(night?'אור ל':'')+'יום '+['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][H.getDay()]+', '+heb(H)+' '+hy9(y)),E('span','gr9',(night?'לועזי: ':'')+IL9({weekday:night?'long':undefined,day:'numeric',month:'long',year:'numeric'})));w.replaceChildren(lf,tx)}
+{const c=E('div'),tm=E('span');c.id='ck9';c.setAttribute('role','timer');c.setAttribute('aria-live','off');
+ const ln=(y,wd,col)=>'<line x1="50" y1="50" x2="50" y2="'+y+'" stroke="'+col+'" stroke-width="'+wd+'" stroke-linecap="round"/>';
+ const d=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff8e6" stroke="#e2b548" stroke-width="6"/>'+Array.from({length:12},(_,i)=>'<circle cx="50" cy="12" r="'+(i%3?2:3.6)+'" fill="#8a1735" transform="rotate('+i*30+' 50 50)"/>').join('')+ln(27,7,'#4a0d1d')+ln(18,5,'#4a0d1d')+ln(15,2,'#c2334f')+'<circle cx="50" cy="50" r="5" fill="#e2b548" stroke="#4a0d1d" stroke-width="2"/></svg>','image/svg+xml').documentElement;
+ c.append(d,tm);$('lg7').after(c);const[h,m,s]=d.querySelectorAll('line');
+ const tick=()=>{const[H,M,S]=IL9({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'},new Date(),'en-GB').split(':').map(Number);
+  h.setAttribute('transform','rotate('+(H%12*30+M/2)+' 50 50)');m.setAttribute('transform','rotate('+(M*6+S/10)+' 50 50)');s.setAttribute('transform','rotate('+S*6+' 50 50)');
+  const v=String(H).padStart(2,'0')+':'+String(M).padStart(2,'0');if(tm.textContent!==v){tm.textContent=v;c.setAttribute('aria-label','השעה בישראל '+v)}
+  const w=$('dt9');if(w)fill9(w);
+  if(il9()!==today&&!busy&&!document.querySelector('dialog[open]')&&navigator.onLine)location.reload()};
+ tick();setInterval(tick,1000)}
 // data/extra.json lists the days that have a Daf page and the Shabbatot that have a film and a leaflet.
 const jget=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 const extra7=async()=>{const x=await jget('data/extra.json'),j=jday(),D=[...x.daf].sort(),S=shabNow(),w=[...x.week].sort(),wk=w.find(d=>d>=S)||w[w.length-1],pick=[...new Set([D.filter(d=>d<=j).pop(),D.find(d=>d>j)].filter(Boolean))];const[wf,pw,...ds]=await Promise.all([jget('data/week/'+wk+'.json'),jget('data/plus/'+wk+'.json').catch(()=>null),...pick.map(d=>jget('data/daf/'+d+'.json').catch(()=>null))]);FILM=wf.film;LEAF=wf.leaf;PWK=pw;pick.forEach((d,i)=>{if(ds[i])DAFS[d]=ds[i]});if(LEAF.tease)TEASE7=LEAF.tease};let TEASE7=null;
@@ -1810,8 +1842,8 @@ function loveBox(){const w=E('div');if(ev(key))return w;loveOf(key).then(o=>{if(
  fillPar();gate();
  // Daily lessons are also plain files, so a visitor with no Claude account sees them. The database copy wins where there is one.
  const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
- const day=day0=async id=>{if(!/^\d{4}-\d\d-\d\d$/.test(id))return;const f=await get('data/days/'+id+'.json');if(f.memorial&&!mem[id])mem[id]=f.memorial;if(f.lesson&&!docs.some(d=>d.id===id)&&!mine.some(d=>d.id===id))mine.push({id,week:f.week,key:f.key,part:f.part,at:f.at,lesson:f.lesson})};
- try{const L=(await get('data/days.json')).slice(-12).reverse();if(L[0])await day(L[0]).catch(()=>{});Promise.all(L.slice(1).map(x=>day(x).catch(()=>{}))).then(()=>{if(L.length>1&&!busy)draw()})}catch{}
+ const day=day0=async id=>{if(!/^\d{4}-\d\d-\d\d$/.test(id)||!due9(id))return;const f=await get('data/days/'+id+'.json');if(f.memorial&&!mem[id])mem[id]=f.memorial;if(f.lesson&&!docs.some(d=>d.id===id)&&!mine.some(d=>d.id===id))mine.push({id,week:f.week,key:f.key,part:f.part,at:f.at,lesson:f.lesson})};
+ try{const L=(await get('data/days.json')).filter(due9).slice(-12).reverse();if(L[0])await day(L[0]).catch(()=>{});Promise.all(L.slice(1).map(x=>day(x).catch(()=>{}))).then(()=>{if(L.length>1&&!busy)draw()})}catch{}
  draw();bookUp();
  const C=window.claude;if(!C?.use){ready=true;fixed=myNames();fixReady=true;try{habits=JSON.parse(localStorage.hab||'{}')||{}}catch{}gate();draw();return}
  const ownP=C.use('user').then(u=>u?.isOwner()).catch(()=>false);
@@ -1828,6 +1860,6 @@ function loveBox(){const w=E('div');if(ev(key))return w;loveOf(key).then(o=>{if(
  db.doc('settings/group').onSnapshot(s=>{const u=s.exists&&s.data().url;group=GR.test(u||'')?u:''},()=>{});
  db.doc('settings/memorial').onSnapshot(s=>{if(s.exists){fixed=s.data().names||[]}if(s.exists||!s.metadata?.fromCache)fixReady=true;memo()},()=>{});
  db.collection('memorial').onSnapshot(s=>{mem={...mem,...Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))};memo()},()=>{});
- db.collection('lessons').orderBy('at','desc').limit(400).onSnapshot(s=>{clearTimeout(t);docs=s.docs.map(d=>({id:d.id,...d.data()}));mine=mine.filter(m=>!docs.some(d=>d.id===m.id));ready=true;fillPar();draw()},()=>{clearTimeout(t);ready=true;draw()});
+ db.collection('lessons').orderBy('at','desc').limit(400).onSnapshot(s=>{clearTimeout(t);docs=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>due9(d.id));mine=mine.filter(m=>!docs.some(d=>d.id===m.id));ready=true;fillPar();draw()},()=>{clearTimeout(t);ready=true;draw()});
 })();
 }</script></body></html>
