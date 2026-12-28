@@ -553,6 +553,10 @@ body.ws12 :is(main,#bk,#dl) :is(p,li,td){word-spacing:.22em}
 #view a.ref,#view .ref a,.src2 a,a.src2,.lgl a{display:inline-flex;align-items:center;min-height:32px}.mini{min-height:44px!important}input[type=checkbox]{min-width:26px;min-height:26px}.wrd8 button{min-height:36px}
 #tb,#tb *,#bb7,#bb7 *{word-spacing:normal!important;letter-spacing:normal!important}@media(max-width:430px){:root[data-a~=font] #lg7 b{font-size:16px!important}}
 </style>
+<style>
+/* 1270 */
+.ld14{padding:40px 22px!important;margin:14px!important;text-align:center;background:light-dark(#fffdf8,#1a1622)!important;color:var(--ink);border-radius:28px}.ld14 h2{margin:0 0 10px}.ld14 .go{margin-top:18px;min-height:52px}
+</style>
 <script>{
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const DAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי'],AL=['עליה א׳','עליה ב׳','עליה ג׳','עליה ד׳','עליה ה׳','עליות ו׳–ז׳'];
@@ -563,7 +567,7 @@ const bare=s=>s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/\u05be/g,' 
 let mode='learn',TOP=null,WS=null,habits={},own=false,sug={},favs={},fbs={},fbId=null,draft={},dls=null,tick=0,HAL={},mem={},fixed=[],fixReady=false,stopFilm=()=>{},tts=null,ix,week,key,part,docs=[],mine=[],pickId=null,db=null,ask=null,busy=false,speaking=false,ready=false,cache={},files={};
 const il9=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),due9=id=>!/^\d{4}-\d\d-\d\d/.test(id)||id.slice(0,10)<=il9();
 const now=new Date(),today=il9();
-const file=k=>files[k]??=fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete files[k];throw e});
+const file=k=>files[k]??=fr14(`data/${k}.json`).catch(e=>{delete files[k];throw e});
 const load=(k,p)=>cache[k+p]??=file(k).then(a=>{const d=a.parts[p];d.by={};for(const[g,v]of Object.entries(d.src))for(const x of v)d.by[x[0]]={id:x[0],g,ref:x[1],link:x[2],text:x[3],per:x[4]};return d}).catch(e=>{delete cache[k+p];throw e});
 // Finds the quote in the source by its letters only, and returns the source's own wording.
 const cut=(text,q)=>{const m=[];let s='';for(let i=0;i<text.length;i++)if(/[א-תa-zäöüß]/i.test(text[i])){s+=text[i];m.push(i)}
@@ -959,7 +963,8 @@ function coverPage(){clearTimeout(covT);const W0=weekL(),S6=LEAF&&LEAF.date===sh
  const p8=E('button','go','העלון הצבעוני להדפסה');p8.style.marginTop='22px';p8.onclick=printPanel;const rb=E('div','rib'),dd=dafOf(jday());[['film','סרטון הפרשה','עם קריין',FILM.scenes[6].s,'#7a2f9a'],['daf','הדף היומי',dd.m+' '+dd.d,DAFS[Object.keys(DAFS).sort()[0]].steps[0].s,'#17867b'],['read','קוראים ביחד','תהילים, דברים ושבת',FILM.scenes[0].s,'#2b46a8'],['siddur','תפילון','כל תפילות החול',CN.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'),'#a8263c']].forEach(([k,t,x,sv,c])=>{const b=E('button');b.style.setProperty('--c',c);b.append(pic(sv),E('span','',t),E('i','',x));b.onclick=()=>goTab(k);rb.append(b)});const sg6=segCard(),sc6=[4,5].includes(new Date().getDay())?[shabCard()]:[],rm=remBtn(),bx=[...sc6,...(sg6?[sg6]:[])].map((x,i)=>{const l=leaf(x);l.querySelector('.row4').remove();if(i)l.classList.add('nxt');return l});return[date9(),he,home7(d,T,enter,sg6,sc6,rm,p8,N)]}
 // ---- Second round: film, daily daf, Shabbat times, shared reading, siddur, calendar, and the colour leaflet.
 let FILM=null,DAFS={},LEAF=null,LEY={},GO6=0;
-const need=(u=>f=>u[f]??=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()}).catch(e=>{delete u[f];throw e}))({});
+async function fr14(u,o){for(let i=0;;i++)try{const r=await fetch(u,{...o,...(AbortSignal.timeout?{signal:AbortSignal.timeout(45000)}:{})});if(!r.ok)throw Object.assign(Error(u),{st:r.status});return await r.json()}catch(e){if(i>2||e.st===404)throw e;await new Promise(r=>setTimeout(r,500*2**i))}}
+const need=(u=>f=>u[f]??=fr14('data/'+f+'.json').catch(e=>{delete u[f];throw e}))({});
 const addD=(s,n)=>iso(new Date(new Date(s+'T12:00').getTime()+n*864e5)),PAL=['#a8263c','#2b46a8','#1f8a80','#b8651b','#6d3fa0','#3f7a4a','#b03a7a','#7a5a1c'];
 // The coming Shabbat, which turns over when Shabbat ends in the chosen city.
 const shabNow=()=>{const t=iso(new Date()),g=new Date(t+'T12:00').getDay();if(g===6)return new Date()<zmanim(zc,t)[1]?t:addD(t,7);return addD(t,6-g)};
@@ -1047,7 +1052,7 @@ function flags(sv,d,nu){const F=new Set(),[a,m]=hd6(d),w=wd(d),ad=(k,v=true)=>v&
 const pass=(c,F)=>!c||c.split('&').every(t=>t[0]==='!'?!F.has(t.slice(1)):F.has(t)),labl=(c,LB)=>c.split('&').filter(t=>t[0]!=='!').map(t=>/^OMER\d/.test(t)?gm6(+t.slice(4))+' בעומר':LB[t]||'').filter(Boolean).join(', ')||'ביום רגיל';
 const rich=(t,el)=>{const go=(a,b)=>a.childNodes.forEach(n=>{if(n.nodeType===3)b.append(n.data);else if(/^(b|small|big|strong)$/i.test(n.nodeName)){const e=E(n.nodeName==='STRONG'?'b':n.nodeName.toLowerCase());go(n,e);b.append(e)}else if(n.nodeName==='BR')b.append('\n');else go(n,b)});go(new DOMParser().parseFromString(t,'text/html').body,el);return el};
 let sdr={n:LSget('sn6','mizrach'),s:'',all:false,m:LSget('sm6',false),f:LSget('sf6',26)};
-PG.siddur=()=>{const box=E('div','sdr');box.append(E('p','','טוען את הסידור…'));const f=async()=>{let D,X;try{[D,X]=await Promise.all([need('siddur_'+sdr.n),need('siddur_x')])}catch{box.replaceChildren(E('p','','הסידור לא נטען. בדוק את החיבור ונסה שוב.'));return}
+PG.siddur=()=>{const box=E('div','sdr');box.append(E('p','','טוען את הסידור…'));const f=async()=>{let D,X;try{[D,X]=await Promise.all([need('siddur_'+sdr.n),need('siddur_x')])}catch{box.replaceChildren(E('p','','הסידור עוד לא הגיע. אולי החיבור חלש כרגע.'),btn8('לנסות שוב',()=>goTab('siddur',true),'go'));return}
   const h=new Date().getHours(),S=[...D,X.k,X.x],LB=X.lb;if(!sdr.s)sdr.s=h<12&&h>3?'shacharit':new Date()>zAt(iso(new Date()),sunAt(iso(new Date()),ZC[zc][0],ZC[zc][1],90.833))||h<4?'arvit':'mincha';const V=S.find(s=>s.id===sdr.s)||S[0],t0=iso(new Date());let d=jday();if(V.id==='arvit'&&d===t0&&h>14)d=addD(t0,1);if(V.id==='mincha'||V.id==='shacharit')d=V.id==='shacharit'?jday():jday();
   const F=flags(V.id,d,sdr.n),row=(L,cur,pick)=>{const c=E('div','cs');L.forEach(([k,t])=>{const b=E('button','',t);b.setAttribute('aria-pressed',k===cur);b.onclick=()=>pick(k);c.append(b)});return c};
   const nr=row([['mizrach','עדות המזרח'],['sefard','ספרד'],['ashkenaz','אשכנז']],sdr.n,k=>{sdr.n=k;LSset('sn6',k);f()}),sr=row(S.map(s=>[s.id,s.t]),V.id,k=>{sdr.s=k;f()}),dy=E('div','day6'),ops=E('div','cs');
@@ -1725,10 +1730,11 @@ function fill9(w){const t=IL9({year:'numeric',month:'2-digit',day:'2-digit'},new
   if(il9()!==today&&!busy&&!document.querySelector('dialog[open]')&&navigator.onLine)location.reload()};
  tick();setInterval(tick,1000)}
 // data/extra.json lists the days that have a Daf page and the Shabbatot that have a film and a leaflet.
-const jget1=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()}),jget=u=>jget1(u).catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>jget1(u)));
+const jget1=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u);return r.json()}),jget=u=>fr14(u,{cache:'no-cache'});
 const extra7=async()=>{const x=await jget('data/extra.json'),j=jday(),D=[...x.daf].sort(),S=shabNow(),w=[...x.week].sort(),wk=w.find(d=>d>=S)||w[w.length-1],pick=[...new Set([D.filter(d=>d<=j).pop(),D.find(d=>d>j)].filter(Boolean))];const[wf,pw,...ds]=await Promise.all([jget('data/week/'+wk+'.json'),jget('data/plus/'+wk+'.json').catch(()=>null),...pick.map(d=>jget('data/daf/'+d+'.json').catch(()=>null))]);FILM=wf.film;LEAF=wf.leaf;PWK=pw;pick.forEach((d,i)=>{if(ds[i])DAFS[d]=ds[i]});if(LEAF.tease)TEASE7=LEAF.tease};let TEASE7=null;
 const HERE7=()=>window.claude?APP:location.href.split(/[?#]/)[0];
-const bookUp=()=>need('ley').then(x=>{LEY=x;return Promise.all([fetch('data/book.json').then(r=>r.json()),fetch('data/tease.json').then(r=>r.json()).catch(()=>({})),extra7(),need('segulot').then(x=>SG=x),need('art').then(x=>{ART=x;nav7();dress()}),need('tz').then(x=>TZ=x.items).catch(()=>{})]).then(([x,t])=>{BOOK=x;TEASE=t;if(TEASE7&&!TEASE[LEAF.date])TEASE[LEAF.date]=TEASE7;const h0=location.hash.slice(1).split('-'),h=h0[0];if(h==='legal')lgAt=LGK.includes(h0[1])?h0[1]:'';goTab(TB.some(t=>t[0]===h)?h:'cover',true)})}).catch(()=>{document.body.dataset.tab='lesson';nav7()});
+let want14=null,bk14=0,tries14=0,bad14=()=>{document.body.dataset.tab='lesson';nav7()};
+const bookUp=()=>{bk14=1;return need('ley').then(x=>{LEY=x;return Promise.all([need('book'),fetch('data/tease.json').then(r=>r.json()).catch(()=>({})),extra7(),need('segulot').then(x=>SG=x),need('art').then(x=>{ART=x;nav7();dress()}),need('tz').then(x=>TZ=x.items).catch(()=>{})]).then(([x,t])=>{BOOK=x;TEASE=t;if(TEASE7&&!TEASE[LEAF.date])TEASE[LEAF.date]=TEASE7;const h0=location.hash.slice(1).split('-'),h=h0[0];if(h==='legal')lgAt=LGK.includes(h0[1])?h0[1]:'';goTab(TB.some(t=>t[0]===h)?h:'cover',true)})}).then(()=>{bk14=0},()=>{bk14=0;if(BOOK)return;bad14()})};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-')[0];if(BOOK&&h!==tab&&TB.some(t=>t[0]===h))goTab(h)});
 // Printing. A colouring page is the same drawing with every surface turned white and outlined.
 const lineArt=v=>v.replace(/stroke="#[0-9a-f]{6}" stroke-width="1[0-9]"/gi,'stroke="#dcdcdc" stroke-width="12"').replace(/<animate[^>]*\/>|<animate[^>]*>[\s\S]*?<\/animate\w*>/g,'').replace(/fill="(url\([^"]*\)|#[0-9a-f]{3,6})"/gi,(m,c)=>/^#(2b1a10)$/i.test(c)?m:'fill="#fff"').replace(/\s(?:stroke-|fill-|stop-)?opacity="[\d.]+"/g,'').replace(/stroke="#(?!dcdcdc)[0-9a-f]{3,6}"/gi,'stroke="#333"').replace('</defs>','</defs><g stroke="#333" stroke-width="2.5" stroke-linejoin="round">').replace('</svg>','</g></svg>');
@@ -2166,7 +2172,7 @@ const a0=all7;all7=function(f){a0(f);const l=$('dl').querySelector('.al7');if(!l
 
 // 326, 328: first steps and questions
 // Shown once after an update. On every approved change to the live app: change v and rewrite list.
-const UPD={v:'2026-12-28c',list:['נגישות: בוחרים פעם אחת מה הכי נוח, והכול מסתדר','משחקים יומיים: מילה, גימטרייה ופאזל מציור הפרשה','ילדים: צובעים את הפרשה על המסך','היום שלי: הירח הלילה וזמן ברכת הלבנה','דף יומי: מצב חברותא, כרטיסיות והערות','למגיד השיעור: דף מקורות לקהל וסיכום לשליחה','עשר סגולות נדירות חדשות']};
+const UPD={v:'2026-12-28d',list:['תיקון: דף יומי ותפילון נפתחים גם כשהחיבור חלש','נגישות: בוחרים פעם אחת מה הכי נוח, והכול מסתדר','משחקים יומיים: מילה, גימטרייה ופאזל מציור הפרשה','ילדים: צובעים את הפרשה על המסך','היום שלי: הירח הלילה וזמן ברכת הלבנה','דף יומי: מצב חברותא, כרטיסיות והערות','למגיד השיעור: דף מקורות לקהל וסיכום לשליחה','עשר סגולות נדירות חדשות']};
 function whatsNew(){if(D1.open)D1.close();const u=E('ul','ls8');UPD.list.forEach(x=>u.append(E('li','',x)));const w=dlg9('מה חדש באתר',u,btn8('הבנתי',()=>w.close(),'go'))}
 function intro(){const P=[['ברוכים הבאים','בכל יום מחכים כאן שיעור קצר על הפרשה ודף יומי.'],['איך מסתובבים','למטה: בית, השיעור, דף יומי ותפילון. כל השאר נמצא ב״הכול״.'],['להתאים לעצמך','בכפתור הנגישות: גודל אות, רקע, ניקוד ועוד. הכול נשמר רק בטלפון שלך.']];let i=0;const t=E('h3'),p=E('p'),nx=btn8('',()=>{if(++i>=P.length){w.close();return}f()},'go'),f=()=>{t.textContent=P[i][0];p.textContent=P[i][1];nx.textContent=i===P.length-1?'מתחילים':'הבא ('+(i+1)+' מתוך '+P.length+')'};const w=dlg9('היכרות קצרה',t,p,nx);f();w.addEventListener('close',()=>S('in10',1))}
 function faq(){D1.close();const Q=[['מתי מתחלף השיעור?','בחצות הלילה, לפי שעון ישראל.'],['איפה נשמרים הסימונים וההערות שלי?','רק במכשיר הזה. כדאי לשמור גיבוי מ״האזור שלי״.'],['איך מגדילים את האות?','בכפתור הנגישות בראש המסך.'],['אפשר בלי אינטרנט?','באתר הציבורי כן: מורידים מראש דרך הנגישות, ״בלי אינטרנט״.'],['מצאתי טעות, מה עושים?','מעתיקים את הקטע ושולחים למי שנתן לכם את הקישור. בהלכה שואלים רב.'],['הזמנים מדויקים?','הם חישוב. לדבר שתלוי בדקה, בודקים בלוח מוסמך.']];dlg9('שאלות ותשובות',...Q.map(([q,a])=>{const d=E('details','nb');d.append(E('summary','',q),E('p','',a));return d}))}
@@ -2365,5 +2371,13 @@ const land13=()=>{const k=$('bk'),own=tab==='lesson',lb=document.querySelector('
  [['.mem','לעילוי נשמת'],['.rec','עוד מן השיעור']].forEach(([q,t])=>{const e=document.querySelector('body>'+q);if(e){e.setAttribute('role','region');e.setAttribute('aria-label',t)}})};
 let l13=0;for(const id of['bk','view','lb'])new MutationObserver(()=>{clearTimeout(l13);l13=setTimeout(land13,120)}).observe($(id),{childList:true,subtree:true});land13();
 {const k=document.querySelector('.skip10');if(k)k.onclick=e=>{e.preventDefault();const m=tab==='lesson'?document.querySelector('main'):tab==='more'?document.querySelector('body>.lab'):$('bk');m.tabIndex=-1;m.focus({preventScroll:true});scrollTo({top:Math.max(0,m.getBoundingClientRect().top+scrollY-64)})}}
+// ---- 1270: a page that is not ready yet says so, tries again by itself, and opens when it can. Never an empty page
+const msg14=(k,bad)=>{tab=k;document.body.dataset.tab=k;mark7();const w=E('div','pg ld14'),d=E('div');d.setAttribute('role','status');d.append(E('h2','',NM7(k)),E('p','',bad?'העמוד עוד לא הגיע. אולי החיבור חלש כרגע.':'טוען, עוד רגע…'));if(bad)d.append(btn8('לנסות שוב',()=>goTab(k),'go'));w.append(d);$('bk').replaceChildren(w);scrollTo(0,0)};
+bad14=()=>{if(want14)return msg14(want14,true);tab='lesson';document.body.dataset.tab='lesson';nav7();if(tries14++<3)setTimeout(()=>{if(!BOOK&&!bk14)bookUp()},4000*tries14)};
+const go14=goTab;goTab=function(k,first){
+ if(!BOOK){if(k==='lesson'){want14=null;tab=k;document.body.dataset.tab=k;mark7();return}want14=k;msg14(k);if(!bk14)bookUp();return}
+ if(first&&k==='cover'){if(want14){k=want14;first=false}else if(tries14&&tab==='lesson')k='lesson'}
+ want14=null;tries14=0;
+ try{go14(k,first)}catch(e){console.error(e);msg14(k,true)}};
 }
 }</script></body></html>
