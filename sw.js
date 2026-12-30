@@ -12,8 +12,8 @@ async function page(e,c){const key=new URL('./',self.registration.scope).href,ha
  if(had){e.waitUntil(net.catch(()=>{}));return had}return net}
 const hash=t=>{let h=5381;for(let i=0;i<t.length;i+=7)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 async function data(e,c,req){const had=await c.match(req.url),u=new URL(req.url);if(!had)return grab(c,req);
- if(FRESH.test(u.pathname)){const t=await had.clone().text(),ev=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false}).format()>=16;if(t.includes(il(0))&&(!ev||t.includes(il(1)))){e.waitUntil(grab(c,req).catch(()=>{}));return had}return late(grab(c,req),2500).catch(()=>had)}
- const g=await genOf(c);if(had.headers.get('x-gen')!==g)return late(grab(c,req),2500).then(r=>r.ok?r:had).catch(()=>had);
+ if(FRESH.test(u.pathname)){const t=await had.clone().text(),ev=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false}).format()>=16;if(t.includes(il(0))&&(!ev||t.includes(il(1)))){e.waitUntil(grab(c,req).catch(()=>{}));return had}return late(grab(c,req),1500).catch(()=>had)}
+ const g=await genOf(c);if(had.headers.get('x-gen')!==g&&/\/data\/(days|daf|week|plus|ms|rb|sm|fonts)\/|\/data\/[A-Z]/.test(u.pathname)){e.waitUntil(grab(c,req).catch(()=>{}));return had}if(had.headers.get('x-gen')!==g)return late(grab(c,req),900).then(r=>r.ok?r:had).catch(()=>had);
  if(Date.now()-(+had.headers.get('x-at')||0)>DAY)e.waitUntil(grab(c,req).catch(()=>{}));return had}
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin||q.headers.has('range')||!q.url.startsWith(self.registration.scope))return;
  e.respondWith(caches.open(C).then(c=>q.mode==='navigate'&&/\/(index\.html)?$/.test(u.pathname)?page(e,c):data(e,c,q)).catch(()=>fetch(q)))});

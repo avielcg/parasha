@@ -815,6 +815,11 @@ dialog.hf39{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;bo
 :root[data-a~=contrast] :is(.sh33,.sh33 *){background:light-dark(#fff,#000)!important;color:light-dark(#000,#fff)!important}
 :root[data-a~=contrast] .sdb33>header :is(p,h2,h3){color:light-dark(#000,#fff)!important}
 :root[data-a~=contrast] .sdb33>header{background:light-dark(#fff,#000)!important}
+/* 1421 */
+.hero .sc img:not(.on){visibility:hidden;animation-play-state:paused;transition:opacity 1.3s,visibility 0s 1.3s}
+.hero .sc img.on{animation-iteration-count:1;animation-fill-mode:both}
+.hero .sc.off42 img{visibility:hidden}
+@media(max-width:700px){.hero .sc img{animation:none!important}}
 .pd33{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}.pk33{margin:18px 0 4px;text-align:center;font:800 19px "Frank Ruhl Libre",serif;color:light-dark(#6b5434,#cbb58d)}
 </style>
 <script>{
@@ -1300,7 +1305,7 @@ PG.read=()=>{const box=E('div','rdt'),S0=shabNow();const f=()=>{const r=RD(),N=[
    for(let c=1;c<=B.c;c++){const b=E('button',R.d[c]?'ok':'',nm33(c)),w=R.d[c]||R.a[c];if(w)b.style.setProperty('--c',pc(r,w));b.setAttribute('aria-label',(isD()?'פרשת '+b.textContent:b.textContent+', פרק '+c)+(R.d[c]?', קרא '+R.d[c]:R.a[c]?', של '+R.a[c]:', פנוי'));b.title=w||'';b.onclick=()=>chap(c);gd.append(b)}if(isD())gd.classList.add('pd33');N.push(E('h3','big',isD()?'כל הפרשות':'כל הפרקים'),E('p','','לחיצה פותחת את '+(isD()?'הפרשה':'הפרק')+' לקריאה. מלא: נקרא. מסגרת בצבע: מחולק. '+(un.length&&un.length<B.c?'פנויים: '+ls33(un)+'.':'')),gd)}
   N.push(E('p','ref','השמות והסימונים נשמרים במכשיר הזה בלבד. כדי שכולם יראו מי קרא מה, שולחים את העדכון לקבוצה. נוסח המקרא: Open Scriptures Hebrew Bible, רישיון CC BY 4.0.'));box.replaceChildren(...N)};f();return[leaf(E('h2','','קוראים ביחד'),E('p','sub','משפחה וחברים מחלקים ביניהם תהילים, ספר דברים לפי פרשות, או את קריאת השבת, ורואים מי קרא מה.'),box)]};
 // ---- Siddur. What the day calls for is shown; additions of other days wait behind one button.
-const hd6=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date(d+'T12:00')).map(x=>[x.type,x.value]));return[+p.day,p.month]};
+const hdM={},hd6=d=>(hdM[d]??=hd60(d)).slice(),hd60=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date(d+'T12:00')).map(x=>[x.type,x.value]));return[+p.day,p.month]};
 const noTach=(d,nu)=>{const[a,m]=hd6(d),A=m==='Adar'||m==='Adar II';return a===1||a===30||m==='Nisan'||chan(d)||A&&(a===14||a===15)||m==='Adar I'&&(a===14||a===15)||m==='Iyar'&&(a===14||a===18)||m==='Sivan'&&a<13||m==='Av'&&(a===9||a===15)||m==='Elul'&&a===29||m==='Shevat'&&a===15||m==='Tishri'&&a>8&&(nu!=='ashkenaz'||a<25)};
 const chan=d=>{for(let i=0;i<8;i++){const[a,m]=hd6(addD(d,-i));if(a===25&&m==='Kislev')return i+1}return 0},wd=d=>new Date(d+'T12:00').getDay();
 const fast6=d=>{const[a,m]=hd6(d),w=wd(d),y=hd6(addD(d,-1)),s=w===0;if(w===6)return 0;if(m==='Tevet'&&a===10)return 1;if(m==='Tishri'&&(a===3||s&&a===4))return 1;if((m==='Adar'||m==='Adar II')&&(a===13||w===4&&a===11))return 1;if(m==='Tamuz'&&(a===17||s&&a===18))return 1;if(m==='Av'&&(a===9||s&&a===10))return 2;return 0};
@@ -2457,7 +2462,7 @@ const a0=all7;all7=function(f){a0(f);const l=$('dl').querySelector('.al7');if(!l
 
 // 326, 328: first steps and questions
 // Shown once after an update. On every approved change to the live app: change v and rewrite list.
-const UPD={v:'2026-12-30b',list:["הלכה לשלושה מנהגים: ספרדים, אשכנזים ויוצאי מרוקו", "תהילים: לכל פרק כתוב למה הוא מסוגל, ולמה טוב לקרוא אותו", "תפילון חדש, כמו סידור, שמתעדכן לפי התאריך", "תור החגים, וכל הסגולות של כל חג", "פיטום הקטורת באותיות גדולות, והסגולה שלו", "לקרוא בלי להתעייף: קטע קצר אחד על המסך", "ספר דברים מחולק לפי פרשות", "לחיות כמו מלך, בדרך של שלמה המלך", "קברי צדיקים בארץ: מי היו, ומה מתפללים שם", "תפילות לבנות ישראל ולכל גיל", "סרטון מצויר לכל הלכה יומית", "רבנים שאני אוהב, לילה טוב, דקה לפני הבית ומסע שובבי״ם"]};window.up23=UPD.list[0];window.upv24=UPD.v;
+const UPD={v:'2026-12-30c',list:["האתר מהיר יותר, והעמודים הריקים תוקנו", "הלכה לשלושה מנהגים: ספרדים, אשכנזים ויוצאי מרוקו", "תהילים: לכל פרק כתוב למה הוא מסוגל, ולמה טוב לקרוא אותו", "תפילון חדש, כמו סידור, שמתעדכן לפי התאריך", "תור החגים, וכל הסגולות של כל חג", "פיטום הקטורת באותיות גדולות, והסגולה שלו", "לקרוא בלי להתעייף: קטע קצר אחד על המסך", "ספר דברים מחולק לפי פרשות", "לחיות כמו מלך, בדרך של שלמה המלך", "קברי צדיקים בארץ: מי היו, ומה מתפללים שם", "תפילות לבנות ישראל ולכל גיל", "סרטון מצויר לכל הלכה יומית", "רבנים שאני אוהב, לילה טוב, דקה לפני הבית ומסע שובבי״ם"]};window.up23=UPD.list[0];window.upv24=UPD.v;
 function whatsNew(){if(D1.open)D1.close();const u=E('ul','ls8');UPD.list.forEach(x=>u.append(E('li','',x)));const w=dlg9('מה חדש באתר',u,btn8('הבנתי',()=>w.close(),'go'))}
 function intro(){const P=[['ברוכים הבאים','בכל יום מחכים כאן שיעור קצר על הפרשה ודף יומי.'],['איך מסתובבים','למטה: בית, השיעור, דף יומי ותפילון. כל השאר נמצא ב״הכול״.'],['להתאים לעצמך','בכפתור הנגישות: גודל אות, רקע, ניקוד ועוד. הכול נשמר רק בטלפון שלך.']];let i=0;const t=E('h3'),p=E('p'),nx=btn8('',()=>{if(++i>=P.length){w.close();return}f()},'go'),f=()=>{t.textContent=P[i][0];p.textContent=P[i][1];nx.textContent=i===P.length-1?'מתחילים':'הבא ('+(i+1)+' מתוך '+P.length+')'};const w=dlg9('היכרות קצרה',t,p,nx);f();w.addEventListener('close',()=>S('in10',1))}
 function faq(){D1.close();const Q=[['מתי מתחלף השיעור?','בחצות הלילה, לפי שעון ישראל.'],['איפה נשמרים הסימונים וההערות שלי?','רק במכשיר הזה. כדאי לשמור גיבוי מ״האזור שלי״.'],['איך מגדילים את האות?','בכפתור הנגישות בראש המסך.'],['אפשר בלי אינטרנט?','באתר הציבורי כן: מורידים מראש דרך הנגישות, ״בלי אינטרנט״.'],['מצאתי טעות, מה עושים?','מעתיקים את הקטע ושולחים למי שנתן לכם את הקישור. בהלכה שואלים רב.'],['הזמנים מדויקים?','הם חישוב. לדבר שתלוי בדקה, בודקים בלוח מוסמך.']];dlg9('שאלות ותשובות',...Q.map(([q,a])=>{const d=E('details','nb');d.append(E('summary','',q),E('p','',a));return d}))}
@@ -3355,6 +3360,11 @@ add8('study',()=>{const d=E('div','bx40');d.append(E('h3','','לפי איזה מ
 const cut40=()=>{document.querySelectorAll('.hh19 .tp19 .gr7').forEach(g=>{if(g.dataset.c40)return;g.dataset.c40=1;const n=g.children.length;if(n<11)return;const b=btn8('עוד '+(n-9)+' נושאים',()=>{g.classList.add('all40');b.remove();g.children[9]?.focus()},'mr40');g.after(b)})};
 new MutationObserver(()=>{try{cut40()}catch(e){console.error(e)}}).observe($('view'),{childList:true,subtree:true});
 }
+
+// ==== 1421: a fast home page. Drawings that nobody sees do not move
+{const io=window.IntersectionObserver&&new IntersectionObserver(L=>L.forEach(e=>{const t=e.target;if(t.classList.contains('sc'))t.classList.toggle('off42',!e.isIntersecting);else if(t.pauseAnimations)e.isIntersecting&&!calm()?t.unpauseAnimations():t.pauseAnimations()}),{rootMargin:'40px'}),seen=new WeakSet;let q=0;
+const scan=()=>{q=0;document.querySelectorAll('svg,.hero .sc').forEach(s=>{if(seen.has(s)||s.ownerSVGElement)return;seen.add(s);if(s.matches('svg.sp')){if(innerWidth<700||calm())s.pauseAnimations();else setTimeout(()=>s.pauseAnimations(),9000);return}if(s.localName!=='svg'||s.querySelector('animate,animateTransform,animateMotion'))io.observe(s)})};
+if(io){const f=()=>{q||=setTimeout(scan,80)};new MutationObserver(f).observe(document.body,{childList:true,subtree:true});f()}}
 
 }
 }</script></body></html>
