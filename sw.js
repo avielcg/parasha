@@ -2,7 +2,8 @@
 const C='parasha-1',FRESH=/\/data\/(days|extra|ext)\.json$/,DAY=864e5*.8;
 const il=n=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now()+n*864e5);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>grab(c,new Request('./'))).catch(()=>{}))});
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+/* 1437: once, a window that was opened by the version before the Shabbat closure moves to the new page */
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const W=await self.clients.matchAll({type:'window'}),c=await caches.open(C);await self.clients.claim();if(await c.match('shb37'))return;await c.put('shb37',new Response('1'));for(const w of W)w.navigate(w.url).catch(()=>{})})()));
 // Every saved copy remembers when it came, and with which version of the site
 let gen;const genOf=async c=>gen??=await c.match('gen19').then(r=>r?r.text():'');
 const put=async(c,key,r)=>{const h=new Headers(r.headers);h.set('x-at',Date.now());h.set('x-gen',await genOf(c));h.delete('content-encoding');h.delete('content-length');await c.put(key,new Response(await r.blob(),{status:200,headers:h}))};
