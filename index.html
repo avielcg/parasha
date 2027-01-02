@@ -4344,7 +4344,7 @@ const place=()=>{document.querySelectorAll('.my72').forEach(e=>e.remove());if(ta
   keys.forEach(k=>{const b=btn8('',()=>goTab(k));b.append(E('b','',NM7(k)),E('small','',SUB7[k]||''));g.append(b)});s.append(g,btn8('לשנות את ההעדפות',()=>window.sur72(),'ed72'))}
  hero.after(s)};
 window.sur72=()=>{if(document.querySelector('dialog.sv72'))return;const old=get(),A={a:old?[...old.a]:[],t:old?.t||'',n:old?.n||'',c:old?.c||''},bx=E('div'),w=dlg9('נכיר אותך, בדקה');w.classList.add('sv72');w.append(bx);let i=0;
- const Q=[['a',gx24('מה {מושך אותך|מושך אותך} בדברי תורה?'),'אפשר עד שלושה',Object.entries(LOVE).map(([k,v])=>[k,v[0]])],['t','כמה זמן יש לך ביום?','',Object.entries(TIME).map(([k,v])=>[k,v[0]])],['n','מה הכי חשוב לך עכשיו?','',Object.entries(NEED).map(([k,v])=>[k,v[0]])],['c','באיזה צבע השער שלך?','',Object.entries(CLR).map(([k,v])=>[k,v[0]])]];
+ const Q=[['a',gx24('מה {מושך אותך|מושך אותך} בדברי תורה?'),'אפשר עד שלושה',Object.entries(LOVE).map(([k,v])=>[k,v[0]])],['t','כמה זמן יש לך ביום?','',Object.entries(TIME).map(([k,v])=>[k,v[0]])],['n','מה הכי חשוב לך עכשיו?','',Object.entries(NEED).map(([k,v])=>[k,v[0]])],['c','איזה צבע נעים לך בעיניים?','בצבע הזה יופיע הכרטיס שלך בדף הבית',Object.entries(CLR).map(([k,v])=>[k,v[0]])]];
  const save=()=>{LSset('my72',{a:A.a,t:A.t||'5',n:A.n||'lmd',c:A.c||'sgl'});w.close();if(tab!=='cover')goTab('cover');else place()};
  const draw=()=>{const[key,q,hint,opts]=Q[i],g=E('div','op72'),h=E('p','ask',q),next=btn8(i===Q.length-1?'לפתוח את השער שלי':'הלאה',()=>{if(i===Q.length-1)save();else{i++;draw()}},'go');h.tabIndex=-1;
   const sync=()=>{[...g.children].forEach(b=>b.setAttribute('aria-pressed',key==='a'?A.a.includes(b.dataset.k):A[key]===b.dataset.k));next.disabled=key==='a'?!A.a.length:!A[key]};
